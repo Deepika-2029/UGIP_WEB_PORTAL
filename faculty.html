@@ -1,125 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="UGIP Nainital – Faculty Members">
-  <title>Faculty – UGIP Nainital</title>
+  <meta name="description" content="UGIP Nainital â€“ Faculty Members">
+  <title>Faculty â€“ UGIP Nainital</title>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/faculty.css">
-  
-  <style>
-    :root {
-      --primary:    #3b5a8a;
-      --primary-2:  #324e7a;
-      --primary-d:  #243659;
-      --primary-l:  #e8eef6;
-      --primary-xl: #f3f6fb;
-      --gold:       #c0714f;
-      --gold-d:     #a85e3f;
-      --gold-l:     #fdf0eb;
-      --success:    #2e7d52;
-      --warning:    #b45309;
-      --error:      #c0392b;
-      --info:       #2563a8;
-      --text:       #1a2333;
-      --text-s:     #3d4e66;
-      --text-m:     #7a8ca3;
-      --text-inv:   #ffffff;
-      --sur:        #ffffff;
-      --sur-2:      #f7f9fc;
-      --sur-3:      #edf1f7;
-      --bdr:        #d0daeb;
-      --bdr-s:      #e8eef6;
-      --r-xs:       3px;
-      --r-sm:       7px;
-      --r-md:       11px;
-      --r-lg:       16px;
-      --r-xl:       24px;
-      --sh-xs:      0 1px 3px rgba(0,0,0,.06);
-      --sh-sm:      0 2px 8px rgba(0,0,0,.08);
-      --sh-md:      0 6px 24px rgba(0,0,0,.10);
-      --sh-lg:      0 16px 48px rgba(0,0,0,.13);
-      --sh-b:       0 8px 24px rgba(59,90,138,.28);
-      --t:          .2s;
-      --ease:       cubic-bezier(.4,0,.2,1);
-      --max-w:      1440px;
-      --nav-h:      64px;
-      --topbar-h:   44px;
-      --header-h:   108px;
-      /* legacy */
-      --white: #ffffff; --navy: #243659; --blue: #3b5a8a;
-      --border: #d0daeb; --text2: #3d4e66; --text3: #7a8ca3;
-      --r3: 11px; --sh1: 0 2px 8px rgba(0,0,0,.08); --sh3: 0 6px 24px rgba(0,0,0,.10);
-      --gold2: #c0714f; --sky: #e8eef6; --navy2: #1e2e48;
-    }
-    /* Loading state */
-    .api-loading { display:flex; align-items:center; justify-content:center; gap:12px; padding:60px 20px; color:var(--text-m); font-size:.95rem; }
-    .api-loading .spin { width:28px; height:28px; border:3px solid var(--bdr); border-top-color:var(--primary); border-radius:50%; animation:spin .7s linear infinite; }
-    @keyframes spin { to { transform:rotate(360deg); } }
-    .api-error { text-align:center; padding:60px 20px; }
-    .api-error i { font-size:2.5rem; color:var(--error); display:block; margin-bottom:12px; }
-    .api-error p { color:var(--text-s); font-size:.9rem; }
-    /* Stats counter */
-    .stats-bar { display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:32px; padding:20px 28px; background:var(--sur); border:1px solid var(--bdr); border-radius:var(--r-md); box-shadow:var(--sh-xs); }
-    .stats-bar .snum { font-size:1.6rem; font-weight:800; color:var(--primary); line-height:1; }
-    .stats-bar .slbl { font-size:.72rem; color:var(--text-m); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
-    .stats-bar-item { text-align:center; flex:1; min-width:80px; }
-    .stats-bar-divider { width:1px; height:40px; background:var(--bdr); }
-    /* Overview box */
-    .overview-box { background:linear-gradient(135deg,var(--primary-d),var(--navy2)); border-radius:var(--r-md); padding:40px; margin-bottom:40px; }
-    .overview-box h2 { font-family:'DM Sans',sans-serif; font-size:1.6rem; font-weight:700; color:#fff; margin-bottom:12px; }
-    .overview-box p { color:rgba(255,255,255,.78); margin-bottom:0; line-height:1.7; }
-    .overview-box .stat-box { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); }
-    .overview-box .stat-box .stat-num { color:#f59e0b; }
-    .overview-box .stat-box .stat-lbl { color:rgba(255,255,255,.6); }
-    /* Faculty grid */
-    .faculty-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-    .faculty-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r3); overflow:hidden; box-shadow:var(--sh1); transition:transform var(--t),box-shadow var(--t); cursor:pointer; }
-    .faculty-card:hover { transform:translateY(-5px); box-shadow:var(--sh3); }
-    .faculty-photo { width:100%; aspect-ratio:1; object-fit:cover; }
-    .faculty-placeholder { width:100%; aspect-ratio:1; background:linear-gradient(135deg,var(--primary-d),var(--primary)); display:flex; align-items:center; justify-content:center; font-size:2.5rem; font-weight:800; color:#fff; }
-    .faculty-info { padding:18px; }
-    .faculty-name { font-size:.95rem; font-weight:700; color:var(--primary-d); margin-bottom:4px; }
-    .faculty-desg { font-size:.78rem; color:var(--primary); font-weight:600; margin-bottom:6px; }
-    .faculty-dept { font-size:.75rem; color:var(--text2); }
-    .faculty-qual { font-size:.75rem; color:var(--text3); margin-top:8px; }
-    .faculty-qual i { color:var(--gold2); }
-    .view-profile-hint { font-size:.72rem; color:var(--primary); font-weight:600; margin-top:10px; display:flex; align-items:center; gap:4px; opacity:.7; }
-    /* Load more */
-    .load-more-wrap { text-align:center; margin-top:36px; }
-    .btn-load-more { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,var(--primary-d),var(--primary)); color:#fff; font-weight:700; font-size:.95rem; padding:14px 36px; border:none; border-radius:50px; cursor:pointer; box-shadow:0 4px 20px rgba(0,0,50,.18); transition:transform .2s,box-shadow .2s; }
-    .btn-load-more:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,0,50,.28); }
-    .btn-load-more.hide { display:none; }
-    .load-count { font-size:.82rem; color:var(--text3); margin-top:12px; }
-    /* Modal */
-    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:9999; opacity:0; pointer-events:none; transition:opacity .3s; }
-    .modal-overlay.active { opacity:1; pointer-events:all; }
-    .modal-box { background:#fff; border-radius:20px; max-width:520px; width:92%; box-shadow:0 24px 64px rgba(0,0,0,.28); transform:scale(.92) translateY(20px); transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s; opacity:0; overflow:hidden; max-height:92vh; overflow-y:auto; }
-    .modal-overlay.active .modal-box { transform:scale(1) translateY(0); opacity:1; }
-    .modal-header { background:linear-gradient(135deg,var(--primary-d),var(--primary)); padding:32px 28px 24px; display:flex; align-items:flex-start; gap:20px; position:relative; }
-    .modal-avatar { width:88px; height:88px; border-radius:50%; background:rgba(255,255,255,.15); border:3px solid rgba(255,255,255,.35); display:flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:800; color:#fff; flex-shrink:0; }
-    .modal-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
-    .modal-title { flex:1; }
-    .modal-name { font-size:1.2rem; font-weight:800; color:#fff; margin-bottom:4px; }
-    .modal-desg { font-size:.82rem; color:rgba(255,255,255,.8); font-weight:600; margin-bottom:6px; }
-    .modal-dept-tag { display:inline-block; background:rgba(255,255,255,.18); color:#fff; font-size:.72rem; font-weight:600; padding:3px 10px; border-radius:20px; border:1px solid rgba(255,255,255,.25); }
-    .modal-close { position:absolute; top:14px; right:16px; background:rgba(255,255,255,.18); border:none; color:#fff; border-radius:50%; width:32px; height:32px; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
-    .modal-close:hover { background:rgba(255,255,255,.35); }
-    .modal-body { padding:28px; }
-    .modal-row { display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid #f0f0f0; }
-    .modal-row:last-child { border-bottom:none; }
-    .modal-icon { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--primary-d),var(--primary)); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .modal-icon i { color:#fff; font-size:1rem; }
-    .modal-label { font-size:.72rem; color:var(--text3); font-weight:600; text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
-    .modal-value { font-size:.9rem; color:var(--primary-d); font-weight:600; }
-    @media(max-width:1100px){.faculty-grid{grid-template-columns:repeat(3,1fr);}}
-    @media(max-width:768px){.faculty-grid{grid-template-columns:repeat(2,1fr);}}
-    @media(max-width:480px){.faculty-grid{grid-template-columns:1fr;}.overview-box{padding:24px 18px;}.modal-header{flex-direction:column;gap:14px;padding:24px 20px;}.modal-avatar{width:70px;height:70px;font-size:1.4rem;}}
-  </style>
 </head>
 <body>
 <div id="ugip-header"></div>
@@ -137,14 +27,14 @@
   <section class="sec">
     <div class="wrap">
       <div class="overview-box">
-        <div class="two-col" style="gap:32px;">
+        <div class="two-col two-col--gap">
           <div>
             <h2>Distinguished Faculty</h2>
             <p>At UGIP, we take pride in our team of highly qualified and experienced faculty members committed to providing quality technical education and mentoring students to become industry-ready professionals.</p>
           </div>
           <div>
             <div class="stats-row" id="heroStats">
-              <div class="stat-box"><div class="stat-num" id="totalFacultyCount">—</div><div class="stat-lbl">Faculty Members</div></div>
+              <div class="stat-box"><div class="stat-num" id="totalFacultyCount">â€”</div><div class="stat-lbl">Faculty Members</div></div>
               <div class="stat-box"><div class="stat-num">7</div><div class="stat-lbl">Departments</div></div>
               <div class="stat-box"><div class="stat-num">12+</div><div class="stat-lbl">Avg. Experience</div></div>
             </div>
@@ -166,18 +56,18 @@
 
       <!-- Grid -->
       <div id="loadingFaculty" class="api-loading">
-        <div class="spin"></div> Loading faculty data…
+        <div class="spin"></div> Loading faculty dataâ€¦
       </div>
-      <div class="faculty-grid" id="facultyGrid" style="display:grid;">
+      <div class="faculty-grid" id="facultyGrid">
 
       <!-- PRINCIPAL -->
       <div class="faculty-card" data-dept="all"
         data-name="Shri A.K.S. Gaur" data-desg="Pradhanacharya (Principal)"
-        data-deptname="Administration" data-qual="–"
-        data-exp="–" data-email="aksgaur1999@gmail.com" data-initials="AG"
+        data-deptname="Administration" data-qual="â€“"
+        data-exp="â€“" data-email="aksgaur1999@gmail.com" data-initials="AG"
         data-photo="">
         <img class="faculty-photo" src="images/principalpics.jpg" alt="Shri A.K.S. Gaur" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">AG</div>
+        <div class="faculty-placeholder visually-hidden">AG</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri A.K.S. Gaur</div>
           <div class="faculty-desg">Principal</div>
@@ -189,15 +79,15 @@
 
       <!-- APPLIED SCIENCE -->
       <div class="faculty-card" data-dept="science"
-        data-name="Shri A.S. Bisht" data-desg="HOD – Basic Science"
+        data-name="Shri A.S. Bisht" data-desg="HOD â€“ Basic Science"
         data-deptname="Applied Science" data-qual="M.Sc. Maths, B.Ed"
         data-exp="21 Years" data-email="asbisht_1972@refiffmail.com" data-initials="AB"
         data-photo="images/facultyphotos/anandshinghbisht.jpg">
         <img class="faculty-photo" src="images/facultyphotos/anandshinghbisht.jpg" alt="Shri A.S. Bisht" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">AB</div>
+        <div class="faculty-placeholder visually-hidden">AB</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri A.S. Bisht</div>
-          <div class="faculty-desg">HOD – Basic Science</div>
+          <div class="faculty-desg">HOD â€“ Basic Science</div>
           <div class="faculty-dept">Applied Science</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> M.Sc. Maths, B.Ed</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -212,7 +102,7 @@
         <div class="faculty-placeholder">MS</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri Mukesh Kumar Singh</div>
-          <div class="faculty-desg">Lecturer – Physics</div>
+          <div class="faculty-desg">Lecturer â€“ Physics</div>
           <div class="faculty-dept">Applied Science</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> M.Sc., B.Ed</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -226,10 +116,10 @@
         data-exp="10 Years" data-email="shalinimalik90@gmail.com" data-initials="SH"
         data-photo="images/facultyphotos/shalini.jpg">
         <img class="faculty-photo" src="images/facultyphotos/shalini.jpg" alt="Shalini" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">SH</div>
+        <div class="faculty-placeholder visually-hidden">SH</div>
         <div class="faculty-info">
           <div class="faculty-name">Shalini</div>
-          <div class="faculty-desg">Lecturer – Electronics</div>
+          <div class="faculty-desg">Lecturer â€“ Electronics</div>
           <div class="faculty-dept">Electronics Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> M.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -242,10 +132,10 @@
         data-exp="10 Years" data-email="as.sinha2008@gmail.com" data-initials="AS"
         data-photo="images/facultyphotos/ashutosh.jpg">
         <img class="faculty-photo" src="images/facultyphotos/ashutosh.jpg" alt="Shri Ashutosh Sharan Sinha" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">AS</div>
+        <div class="faculty-placeholder visually-hidden">AS</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri Ashutosh Sharan Sinha</div>
-          <div class="faculty-desg">Lecturer – Electronics</div>
+          <div class="faculty-desg">Lecturer â€“ Electronics</div>
           <div class="faculty-dept">Electronics Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -258,10 +148,10 @@
         data-exp="7 Years" data-email="sureshnegintl@gmail.com" data-initials="SS"
         data-photo="images/facultyphotos/sureshnegi.jpg">
         <img class="faculty-photo" src="images/facultyphotos/sureshnegi.jpg" alt="Shri Suresh Singh" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">SS</div>
+        <div class="faculty-placeholder visually-hidden">SS</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri Suresh Singh</div>
-          <div class="faculty-desg">Lecturer – Electronics</div>
+          <div class="faculty-desg">Lecturer â€“ Electronics</div>
           <div class="faculty-dept">Electronics Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> M.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -270,15 +160,15 @@
 
       <!-- INFORMATION TECHNOLOGY -->
       <div class="faculty-card" data-dept="it"
-        data-name="Shri Neeraj Verma" data-desg="HOD – Information Technology"
+        data-name="Shri Neeraj Verma" data-desg="HOD â€“ Information Technology"
         data-deptname="Information Technology" data-qual="M.Tech (CSE)"
         data-exp="21 Years" data-email="vermneeraj18@gmail.com" data-initials="NV"
         data-photo="images/facultyphotos/neerajverma.jpg">
         <img class="faculty-photo" src="images/facultyphotos/neerajverma.jpg" alt="Shri Neeraj Verma" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">NV</div>
+        <div class="faculty-placeholder visually-hidden">NV</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri Neeraj Verma</div>
-          <div class="faculty-desg">HOD – Information Technology</div>
+          <div class="faculty-desg">HOD â€“ Information Technology</div>
           <div class="faculty-dept">Information Technology</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> M.Tech (CSE)</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -291,10 +181,10 @@
         data-exp="9 Years" data-email="anjaliprasad10@gmail.com" data-initials="AP"
         data-photo="images/facultyphotos/anjalimaam.jpg">
         <img class="faculty-photo" src="images/facultyphotos/anjalimaam.jpg" alt="Smt. Anjali Prasad" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">AP</div>
+        <div class="faculty-placeholder visually-hidden">AP</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Anjali Prasad</div>
-          <div class="faculty-desg">Lecturer – IT</div>
+          <div class="faculty-desg">Lecturer â€“ IT</div>
           <div class="faculty-dept">Information Technology</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -307,10 +197,10 @@
         data-exp="7 Years" data-email="lohanirajesh@gmail.com" data-initials="RL"
         data-photo="images/facultyphotos/rajeshlohani.jpg">
         <img class="faculty-photo" src="images/facultyphotos/rajeshlohani.jpg" alt="Shri Rajesh Kumar Lohani" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">RL</div>
+        <div class="faculty-placeholder visually-hidden">RL</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri Rajesh Kumar Lohani</div>
-          <div class="faculty-desg">Lecturer – IT</div>
+          <div class="faculty-desg">Lecturer â€“ IT</div>
           <div class="faculty-dept">Information Technology</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -320,13 +210,13 @@
       <div class="faculty-card" data-dept="it"
         data-name="Rajnish Bhutani" data-desg="Lecturer IT"
         data-deptname="Information Technology" data-qual="B.Tech"
-        data-exp="–" data-email="rajnishbhutani1987@gmail.com" data-initials="RB"
+        data-exp="â€“" data-email="rajnishbhutani1987@gmail.com" data-initials="RB"
         data-photo="images/facultyphotos/bhutanisir.jpg">
         <img class="faculty-photo" src="images/facultyphotos/bhutanisir.jpg" alt="Rajnish Bhutani" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">RB</div>
+        <div class="faculty-placeholder visually-hidden">RB</div>
         <div class="faculty-info">
           <div class="faculty-name">Rajnish Bhutani</div>
-          <div class="faculty-desg">Lecturer – IT</div>
+          <div class="faculty-desg">Lecturer â€“ IT</div>
           <div class="faculty-dept">Information Technology</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -339,10 +229,10 @@
         data-exp="26 Years" data-email="nmisra055@gmail.com" data-initials="NM"
         data-photo="images/facultyphotos/navneetmishra.jpg">
         <img class="faculty-photo" src="images/facultyphotos/navneetmishra.jpg" alt="Shri Navneet Misra" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">NM</div>
+        <div class="faculty-placeholder visually-hidden">NM</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri Navneet Misra</div>
-          <div class="faculty-desg">Lecturer – IT</div>
+          <div class="faculty-desg">Lecturer â€“ IT</div>
           <div class="faculty-dept">Information Technology</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> AMIE(I), M.Tech (IT)</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -351,15 +241,15 @@
 
       <!-- ELECTRICAL -->
       <div class="faculty-card" data-dept="elect"
-        data-name="Smt. Ranjana Rawat" data-desg="HOD – Electrical"
+        data-name="Smt. Ranjana Rawat" data-desg="HOD â€“ Electrical"
         data-deptname="Electrical Engineering" data-qual="B.Tech"
         data-exp="16 Years" data-email="dangwalrawat.ranjana@gmail.com" data-initials="RR"
         data-photo="images/facultyphotos/ranjanamaam.jpg">
         <img class="faculty-photo" src="images/facultyphotos/ranjanamaam.jpg" alt="Smt. Ranjana Rawat" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">RR</div>
+        <div class="faculty-placeholder visually-hidden">RR</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Ranjana Rawat</div>
-          <div class="faculty-desg">HOD – Electrical</div>
+          <div class="faculty-desg">HOD â€“ Electrical</div>
           <div class="faculty-dept">Electrical Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -368,13 +258,13 @@
 
       <div class="faculty-card" data-dept="elect"
         data-name="Deeksha Negi" data-desg="Lecturer Electrical"
-        data-deptname="Electrical Engineering" data-qual="–"
-        data-exp="–" data-email="deekshanegi5626@gmail.com" data-initials="DN"
+        data-deptname="Electrical Engineering" data-qual="â€“"
+        data-exp="â€“" data-email="deekshanegi5626@gmail.com" data-initials="DN"
         data-photo="">
         <div class="faculty-placeholder">DN</div>
         <div class="faculty-info">
           <div class="faculty-name">Deeksha Negi</div>
-          <div class="faculty-desg">Lecturer – Electrical</div>
+          <div class="faculty-desg">Lecturer â€“ Electrical</div>
           <div class="faculty-dept">Electrical Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> Electrical Engineering</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -383,13 +273,13 @@
 
       <div class="faculty-card" data-dept="elect"
         data-name="Diksha" data-desg="Lecturer Electrical"
-        data-deptname="Electrical Engineering" data-qual="–"
-        data-exp="–" data-email="–" data-initials="DK"
+        data-deptname="Electrical Engineering" data-qual="â€“"
+        data-exp="â€“" data-email="â€“" data-initials="DK"
         data-photo="">
         <div class="faculty-placeholder">DK</div>
         <div class="faculty-info">
           <div class="faculty-name">Diksha</div>
-          <div class="faculty-desg">Lecturer – Electrical</div>
+          <div class="faculty-desg">Lecturer â€“ Electrical</div>
           <div class="faculty-dept">Electrical Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> Electrical Engineering</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -399,10 +289,10 @@
       <div class="faculty-card" data-dept="elect"
         data-name="Shri Anuj" data-desg="Electrician"
         data-deptname="Electrical Engineering" data-qual="Diploma in Electrical Engg"
-        data-exp="–" data-email="–" data-initials="AJ"
+        data-exp="â€“" data-email="â€“" data-initials="AJ"
         data-photo="images/facultyphotos/amitjoshi.jpg">
         <img class="faculty-photo" src="images/facultyphotos/amitjoshi.jpg" alt="Shri Anuj" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">AJ</div>
+        <div class="faculty-placeholder visually-hidden">AJ</div>
         <div class="faculty-info">
           <div class="faculty-name">Shri Anuj</div>
           <div class="faculty-desg">Electrician</div>
@@ -419,10 +309,10 @@
         data-exp="10 Years" data-email="Negikavita01@gmail.com" data-initials="KN"
         data-photo="images/facultyphotos/kavita.jpg">
         <img class="faculty-photo" src="images/facultyphotos/kavita.jpg" alt="Ms. Kavita Negi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">KN</div>
+        <div class="faculty-placeholder visually-hidden">KN</div>
         <div class="faculty-info">
           <div class="faculty-name">Ms. Kavita Negi</div>
-          <div class="faculty-desg">Lecturer – Civil</div>
+          <div class="faculty-desg">Lecturer â€“ Civil</div>
           <div class="faculty-dept">Civil Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -431,14 +321,14 @@
 
       <div class="faculty-card" data-dept="civil"
         data-name="Sonali Pawar" data-desg="Lecturer Civil"
-        data-deptname="Civil Engineering" data-qual="–"
-        data-exp="–" data-email="sonali.pawar.ntl@gmail.com" data-initials="SP"
+        data-deptname="Civil Engineering" data-qual="â€“"
+        data-exp="â€“" data-email="sonali.pawar.ntl@gmail.com" data-initials="SP"
         data-photo="images/facultyphotos/sonaltamta.jpg">
         <img class="faculty-photo" src="images/facultyphotos/sonaltamta.jpg" alt="Sonali Pawar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">SP</div>
+        <div class="faculty-placeholder visually-hidden">SP</div>
         <div class="faculty-info">
           <div class="faculty-name">Sonali Pawar</div>
-          <div class="faculty-desg">Lecturer – Civil</div>
+          <div class="faculty-desg">Lecturer â€“ Civil</div>
           <div class="faculty-dept">Civil Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> Civil Engineering</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -447,15 +337,15 @@
 
       <!-- MECHANICAL -->
       <div class="faculty-card" data-dept="mech"
-        data-name="Smt. Ruchita Joshi" data-desg="HOD – Mechanical"
+        data-name="Smt. Ruchita Joshi" data-desg="HOD â€“ Mechanical"
         data-deptname="Mechanical Engineering" data-qual="M.Tech"
         data-exp="10 Years" data-email="ruchitajoshi37@gmail.com" data-initials="RJ"
         data-photo="images/facultyphotos/ruchita.jpg">
         <img class="faculty-photo" src="images/facultyphotos/ruchita.jpg" alt="Smt. Ruchita Joshi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">RJ</div>
+        <div class="faculty-placeholder visually-hidden">RJ</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Ruchita Joshi</div>
-          <div class="faculty-desg">HOD – Mechanical</div>
+          <div class="faculty-desg">HOD â€“ Mechanical</div>
           <div class="faculty-dept">Mechanical Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> M.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -468,10 +358,10 @@
         data-exp="8 Years" data-email="sonal.pawar.ntl@gmail.com" data-initials="ST"
         data-photo="images/facultyphotos/sonaltamta.jpg">
         <img class="faculty-photo" src="images/facultyphotos/sonaltamta.jpg" alt="Smt. Sonal Tamta" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">ST</div>
+        <div class="faculty-placeholder visually-hidden">ST</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Sonal Tamta</div>
-          <div class="faculty-desg">Lecturer – Mechanical</div>
+          <div class="faculty-desg">Lecturer â€“ Mechanical</div>
           <div class="faculty-dept">Mechanical Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Tech</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -480,14 +370,14 @@
 
       <div class="faculty-card" data-dept="mech"
         data-name="Beena Basera" data-desg="Lecturer Mechanical"
-        data-deptname="Mechanical Engineering" data-qual="–"
-        data-exp="–" data-email="beenabasera103@gmail.com" data-initials="BB"
+        data-deptname="Mechanical Engineering" data-qual="â€“"
+        data-exp="â€“" data-email="beenabasera103@gmail.com" data-initials="BB"
         data-photo="images/facultyphotos/beena.jpg">
         <img class="faculty-photo" src="images/facultyphotos/beena.jpg" alt="Beena Basera" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">BB</div>
+        <div class="faculty-placeholder visually-hidden">BB</div>
         <div class="faculty-info">
           <div class="faculty-name">Beena Basera</div>
-          <div class="faculty-desg">Lecturer – Mechanical</div>
+          <div class="faculty-desg">Lecturer â€“ Mechanical</div>
           <div class="faculty-dept">Mechanical Engineering</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> Mechanical Engineering</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -496,15 +386,15 @@
 
       <!-- PHARMACY -->
       <div class="faculty-card" data-dept="pharm"
-        data-name="Smt. Pratibha Arya" data-desg="HOD – Pharmacy"
+        data-name="Smt. Pratibha Arya" data-desg="HOD â€“ Pharmacy"
         data-deptname="Pharmacy" data-qual="B.Pharma"
         data-exp="21 Years" data-email="aryapratibha22@gmail.com" data-initials="PA"
         data-photo="images/facultyphotos/pratibha.jpg">
         <img class="faculty-photo" src="images/facultyphotos/pratibha.jpg" alt="Smt. Pratibha Arya" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">PA</div>
+        <div class="faculty-placeholder visually-hidden">PA</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Pratibha Arya</div>
-          <div class="faculty-desg">HOD – Pharmacy</div>
+          <div class="faculty-desg">HOD â€“ Pharmacy</div>
           <div class="faculty-dept">Pharmacy</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Pharma</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -517,10 +407,10 @@
         data-exp="21 Years" data-email="aryanbhawana26@gmail.com" data-initials="BA"
         data-photo="images/facultyphotos/bhawana.jpg">
         <img class="faculty-photo" src="images/facultyphotos/bhawana.jpg" alt="Smt. Bhawna Arya" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">BA</div>
+        <div class="faculty-placeholder visually-hidden">BA</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Bhawna Arya</div>
-          <div class="faculty-desg">Lecturer – Pharmacy</div>
+          <div class="faculty-desg">Lecturer â€“ Pharmacy</div>
           <div class="faculty-dept">Pharmacy</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Pharma</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -533,10 +423,10 @@
         data-exp="18 Years" data-email="anjali.shailendra22@gmail.com" data-initials="AA"
         data-photo="images/facultyphotos/anjaliagrwal.jpg">
         <img class="faculty-photo" src="images/facultyphotos/anjaliagrwal.jpg" alt="Smt. Anjali Agarwal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">AA</div>
+        <div class="faculty-placeholder visually-hidden">AA</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Anjali Agarwal</div>
-          <div class="faculty-desg">Lecturer – Pharmacy</div>
+          <div class="faculty-desg">Lecturer â€“ Pharmacy</div>
           <div class="faculty-dept">Pharmacy</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Pharma</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -549,10 +439,10 @@
         data-exp="10 Years" data-email="laxmig26@gmail.com" data-initials="LG"
         data-photo="images/facultyphotos/laxmimaam.png">
         <img class="faculty-photo" src="images/facultyphotos/laxmimaam.png" alt="Smt. Lakshmi Goswami" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="faculty-placeholder" style="display:none">LG</div>
+        <div class="faculty-placeholder visually-hidden">LG</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Lakshmi Goswami</div>
-          <div class="faculty-desg">Lecturer – Pharmacy</div>
+          <div class="faculty-desg">Lecturer â€“ Pharmacy</div>
           <div class="faculty-dept">Pharmacy</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> M.Pharma</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -562,12 +452,12 @@
       <div class="faculty-card" data-dept="pharm"
         data-name="Smt. Savita Pandey" data-desg="Lecturer Pharmacy"
         data-deptname="Pharmacy" data-qual="B.Pharma"
-        data-exp="10 Years" data-email="–" data-initials="SP"
+        data-exp="10 Years" data-email="â€“" data-initials="SP"
         data-photo="">
         <div class="faculty-placeholder">SP</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Savita Pandey</div>
-          <div class="faculty-desg">Lecturer – Pharmacy</div>
+          <div class="faculty-desg">Lecturer â€“ Pharmacy</div>
           <div class="faculty-dept">Pharmacy</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> B.Pharma</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -576,14 +466,14 @@
 
       <!-- MOM & SP -->
       <div class="faculty-card" data-dept="all"
-        data-name="Smt. Alka Singh Bisht" data-desg="HOD – MOM & SP"
+        data-name="Smt. Alka Singh Bisht" data-desg="HOD â€“ MOM & SP"
         data-deptname="MOM &amp; SP" data-qual="Diploma MOM &amp; SP"
-        data-exp="18 Years" data-email="–" data-initials="AL"
+        data-exp="18 Years" data-email="â€“" data-initials="AL"
         data-photo="">
         <div class="faculty-placeholder">AL</div>
         <div class="faculty-info">
           <div class="faculty-name">Smt. Alka Singh Bisht</div>
-          <div class="faculty-desg">HOD – MOM &amp; SP</div>
+          <div class="faculty-desg">HOD â€“ MOM &amp; SP</div>
           <div class="faculty-dept">MOM &amp; SP</div>
           <div class="faculty-qual"><i class="bi bi-award-fill"></i> Diploma MOM &amp; SP</div>
           <div class="view-profile-hint"><i class="bi bi-eye"></i> View Profile</div>
@@ -591,7 +481,7 @@
       </div>
 
       </div>
-      <div id="errorFaculty" class="api-error" style="display:none;">
+      <div id="errorFaculty" class="api-error hidden">
         <i class="bi bi-exclamation-circle"></i>
         <p>Unable to load faculty data. Please try again later.</p>
       </div>
@@ -647,7 +537,7 @@
   const modal       = document.getElementById('facultyModal');
   const modalClose  = document.getElementById('modalClose');
 
-  /* ── Fetch from API ── */
+  /* â”€â”€ Fetch from API â”€â”€ */
   fetch(`https://gpnainital.com/api/data/${TABLE}?key=${API_KEY}`)
     .then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(json => {
@@ -680,12 +570,12 @@
     grid.innerHTML = '';
     rows.forEach(row => {
       const initials = getInitials(row.name || row.faculty_name || row.title);
-      const name     = row.name || row.faculty_name || row.title || '—';
-      const desg     = row.designation || row.desg || row.role || '—';
-      const dept     = row.department || row.dept || '—';
-      const qual     = row.qualification || row.qual || '—';
-      const exp      = row.experience || row.exp || '—';
-      const email    = row.email || '—';
+      const name     = row.name || row.faculty_name || row.title || 'â€”';
+      const desg     = row.designation || row.desg || row.role || 'â€”';
+      const dept     = row.department || row.dept || 'â€”';
+      const qual     = row.qualification || row.qual || 'â€”';
+      const exp      = row.experience || row.exp || 'â€”';
+      const email    = row.email || 'â€”';
       const photo    = row.photo || row.image || row.photo_url || '';
 
       const card = document.createElement('div');
@@ -701,7 +591,7 @@
       card.dataset.initials = initials;
       card.innerHTML = photo
         ? `<img class="faculty-photo" src="${photo}" alt="${name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-           <div class="faculty-placeholder" style="display:none">${initials}</div>`
+           <div class="faculty-placeholder visually-hidden">${initials}</div>`
         : `<div class="faculty-placeholder">${initials}</div>`;
       card.innerHTML += `
         <div class="faculty-info">
@@ -728,7 +618,7 @@
     filtered.forEach((c,i) => { if(i < visibleCount) c.style.display = 'block'; });
     if(visibleCount >= filtered.length){
       loadMoreBtn.classList.add('hide');
-      loadCount.textContent = `✓ Showing all ${filtered.length} faculty members`;
+      loadCount.textContent = `âœ“ Showing all ${filtered.length} faculty members`;
     } else {
       loadMoreBtn.classList.remove('hide');
       loadCount.textContent = `Showing ${Math.min(visibleCount,filtered.length)} of ${filtered.length}`;
@@ -760,13 +650,13 @@
     } else {
       av.textContent = card.dataset.initials || '??';
     }
-    document.getElementById('mName').textContent    = card.dataset.name  || '—';
-    document.getElementById('mDesg').textContent    = card.dataset.desg  || '—';
-    document.getElementById('mDeptTag').textContent = card.dataset.dept_name || '—';
-    document.getElementById('mQual').textContent    = card.dataset.qual  || '—';
-    document.getElementById('mDept').textContent    = card.dataset.dept_name || '—';
-    document.getElementById('mExp').textContent     = card.dataset.exp   || '—';
-    document.getElementById('mEmail').textContent   = card.dataset.email || '—';
+    document.getElementById('mName').textContent    = card.dataset.name  || 'â€”';
+    document.getElementById('mDesg').textContent    = card.dataset.desg  || 'â€”';
+    document.getElementById('mDeptTag').textContent = card.dataset.dept_name || 'â€”';
+    document.getElementById('mQual').textContent    = card.dataset.qual  || 'â€”';
+    document.getElementById('mDept').textContent    = card.dataset.dept_name || 'â€”';
+    document.getElementById('mExp').textContent     = card.dataset.exp   || 'â€”';
+    document.getElementById('mEmail').textContent   = card.dataset.email || 'â€”';
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
   });

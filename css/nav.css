@@ -714,3 +714,197 @@ body {
   .brand-mark { width: 36px !important; height: 36px !important; }
   .brand-name { font-size: .88rem !important; }
 }
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL UTILITY CLASSES (added to replace inline styles)
+   ═══════════════════════════════════════════════════════ */
+
+/* Layout */
+.hidden          { display: none; }
+.visually-hidden { visibility: hidden; }
+.text-center     { text-align: center; }
+.align-start     { align-items: start; }
+.pos-rel         { position: relative; z-index: 1; }
+.flex-row-wrap   { display: flex; flex-wrap: wrap; }
+.jc-center       { justify-content: center; }
+.txt-center-mt   { text-align: center; margin-top: 28px; }
+.no-deco         { text-decoration: none; }
+
+/* Spacing - margin-top */
+.mt-8  { margin-top:  8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mt-24 { margin-top: 24px; }
+.mt-28 { margin-top: 28px; }
+.mt-32 { margin-top: 32px; }
+
+/* Spacing - margin-bottom */
+.mb-14 { margin-bottom: 14px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-24 { margin-bottom: 24px; }
+.mb-32 { margin-bottom: 32px; }
+
+/* Text & color */
+.txt-muted          { color: var(--text-s); }
+.txt-muted-sm       { font-size: .88rem; color: var(--text-s); }
+.txt-center-muted   { text-align: center; margin-bottom: 28px; color: var(--text-s); }
+.txt-center-muted-lg{ text-align: center; margin-bottom: 32px; color: var(--text-s); }
+.txt-navy           { color: var(--primary-d); }
+.txt-w70            { color: rgba(255,255,255,.7); }
+.txt-w80            { color: rgba(255,255,255,.8); }
+
+/* Icons */
+.ic-blue    { color: var(--primary); }
+.ic-gold    { color: var(--gold); }
+.ic-primary { color: var(--primary); }
+.ic-gold-2  { color: var(--gold); }
+.ic-white-lg { color: #fff; font-size: 1.1rem; }
+
+/* Font sizes */
+.fs-base { font-size: 1rem; }
+.fs-sm   { font-size: .9rem; }
+
+/* Images */
+.img-frame  { border-radius: var(--r-md); overflow: hidden; box-shadow: var(--sh-md); }
+.img-cover  { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.logo-sm    { width: 24px; height: 24px; object-fit: contain; }
+.map-embed  { border: 0; }
+.carousel-img { object-fit: cover; }
+
+/* Info box */
+.info-box     { margin-top: 16px; padding: 20px; background: var(--primary-xl); border-radius: var(--r-lg); }
+.info-heading { color: var(--primary-d); font-size: .9rem; font-weight: 600; }
+.info-note    { font-size: .83rem; margin-top: 8px; margin-bottom: 0; }
+.info-text    { font-size: .82rem; margin-top: 6px; margin-bottom: 12px; }
+.warning-box  { background: var(--gold-l); border-left: 4px solid var(--gold); border-radius: var(--r-sm); padding: 20px; }
+
+/* Notice/Rules */
+.notice-box  { background: var(--primary-xl); border-radius: var(--r-md); padding: 20px; }
+.notice-text { font-size: .9rem; color: var(--primary-d); font-weight: 600; }
+.notice-body { font-size: .82rem; color: var(--text-s); margin: 0; }
+
+/* Document list (scholarship, antiragging) */
+.doc-list       { list-style: none; padding: 0; margin: 0 0 24px; }
+.plain-list     { list-style: none; padding: 0; }
+.doc-item       { padding: 10px 0 10px 22px; position: relative; border-bottom: 1px solid var(--bdr); font-size: .88rem; color: var(--text-s); }
+.doc-item:last-child { border-bottom: none; }
+.doc-bullet     { position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+.doc-bullet-red { position: absolute; left: 0; color: #ef4444; font-weight: 700; }
+.lib-rule       { font-size: .82rem; color: var(--text-s); padding: 3px 0; }
+
+/* CTA / Placement */
+.cta-banner  { background: linear-gradient(135deg, var(--primary-d), var(--primary)); border-radius: var(--r-md); padding: 40px; text-align: center; }
+.cta-title   { font-weight: 700; font-size: 1.5rem; color: #fff; margin-bottom: 10px; }
+.cta-text    { color: rgba(255,255,255,.78); max-width: 500px; margin: 0 auto 24px; }
+.cta-btns    { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-ghost   { color: #fff; border-color: rgba(255,255,255,.4); }
+.btn-full    { width: 100%; justify-content: center; }
+
+/* Principal */
+.principal-photo  { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary); box-shadow: var(--sh-md); margin: 0 auto 16px; display: block; }
+.principal-name   { font-weight: 700; font-size: 1rem; color: var(--primary-d); }
+.principal-role   { font-size: .8rem; color: var(--text-m); font-weight: 600; }
+.principal-quote  { font-size: 1.05rem; font-style: italic; color: var(--primary-d); border-left: 3px solid var(--gold); padding-left: 16px; margin-bottom: 18px; }
+
+/* Faculty */
+.two-col--gap     { gap: 32px; }
+
+/* Tables */
+.table-wrap--clean { border: none; border-radius: 0; }
+
+/* Headings */
+.section-subhead  { font-size: 1.1rem; font-weight: 700; color: var(--primary-d); margin-bottom: 12px; }
+.eligibility-heading { font-size: .95rem; font-weight: 700; color: var(--primary-d); margin-bottom: 12px; }
+.sec-title--sm    { font-size: 1.1rem; }
+.sec-title--inline{ margin: 0; padding: 0; }
+.fee-note         { margin-top: 16px; font-size: .82rem; color: var(--text-m); text-align: center; }
+
+/* Footer */
+.footer-actions   { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.header-brand-flat    { background: transparent; box-shadow: none; }
+.brand-logo-img   { width: 46px; height: 46px; object-fit: contain; border-radius: 10px; }
+.affil-logo-img   { width: 34px; height: 34px; object-fit: contain; }
+
+/* Contributors */
+.tech-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tc-html  { background: #e44d26; } .tc-css { background: #1572b6; }
+.tc-js    { background: #f0db4f; } .tc-bi  { background: #7952b3; }
+.tc-gf    { background: #1a73e8; } .tc-maps { background: #0f9d58; }
+.tc-resp  { background: #ff6c37; } .tc-grid { background: #333; }
+
+/* Scholarship - color variants */
+.sch-yellow { background: #fef3c7; } .sch-green  { background: #d1fae5; }
+.sch-purple { background: #ede9fe; } .sch-pink   { background: #fce7f3; }
+.sch-sky    { background: #e0f2fe; } .sch-lemon  { background: #fef9c3; }
+.sch-badge-amber  { background: #d97706; color: #fff; }
+.sch-badge-green  { background: #065f46; color: #fff; }
+.sch-badge-purple { background: #5b21b6; color: #fff; }
+.sch-badge-pink   { background: #9d174d; color: #fff; }
+.sch-badge-blue   { background: #0369a1; color: #fff; }
+.sch-badge-gold   { background: #a16207; color: #fff; }
+.gold-border-left { border-left: 3px solid var(--gold); padding-left: 16px; }
+.badge-gold-txt   { color: var(--gold); font-size: .8rem; font-weight: 600; }
+.fw-bold-navy     { font-weight: 700; color: var(--primary-d); }
+
+/* Project/Event gradient banners */
+.proj-navy   { background: linear-gradient(135deg,#0b1d3a,#1a56db); }
+.proj-green  { background: linear-gradient(135deg,#134e27,#2d6a4f); }
+.proj-indigo { background: linear-gradient(135deg,#1e1b4b,#4338ca); }
+.proj-amber  { background: linear-gradient(135deg,#713f12,#b45309); }
+.proj-blue   { background: linear-gradient(135deg,#0c4a6e,#0369a1); }
+.proj-orange { background: linear-gradient(135deg,#7c2d12,#c2410c); }
+.ev-navy     { background: linear-gradient(135deg,#1e3a5f,#1a56db); }
+.ev-purple   { background: linear-gradient(135deg,#7c3aed,#a855f7); }
+.ev-pink     { background: linear-gradient(135deg,#9d174d,#ec4899); }
+.ev-green    { background: linear-gradient(135deg,#064e3b,#10b981); }
+.ev-blue     { background: linear-gradient(135deg,#0b1d3a,#1a56db); }
+.ev-amber    { background: linear-gradient(135deg,#92400e,#f59e0b); }
+.project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+.modal-emoji    { font-size: 4rem; }
+
+/* Notice color stats */
+.stat-num--red   { color: #f87171; }
+.stat-num--amber { color: #f4a261; }
+.stat-num--green { color: #34d399; }
+.spin-sm         { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--bdr); border-top-color: var(--primary); animation: spin .7s linear infinite; }
+
+/* Antiragging helpline */
+.helpline-icon  { font-size: 1.5rem; margin-bottom: 10px; }
+.helpline-title { color: #fff; margin-bottom: 6px; }
+.helpline-text  { color: rgba(255,255,255,.78); margin-bottom: 16px; }
+.helpline-note  { color: rgba(255,255,255,.6); font-size: .82rem; margin-bottom: 20px; }
+
+/* Topper */
+.rank-dept-label { font-size: .75rem; font-weight: 700; color: var(--text-m); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
+
+/* VM Grid single */
+.vm-grid--single { grid-template-columns: 1fr; }
+
+/* Sidebar (index.html) */
+.sidebar-sticky       { position: sticky; top: 88px; }
+.sb-dark              { background: var(--primary-d); border-color: var(--primary); }
+.sb-title-dark        { color: rgba(255,255,255,.4); border-color: rgba(255,255,255,.1); }
+.qi-list              { font-size: .83rem; line-height: 2.1; color: rgba(255,255,255,.5); }
+.qi-mobile            { font-size: .83rem; color: var(--text-s); line-height: 2.2; }
+.event-card           { border-left-color: var(--primary); }
+.of-name              { font-size: .78rem; font-weight: 700; color: var(--text); }
+.of-role              { font-size: .62rem; color: var(--text-m); margin-top: 2px; }
+.of-name-p            { font-size: .8rem;  font-weight: 700; color: var(--text); }
+.of-role-sm           { font-size: .65rem; color: var(--text-m); margin-top: 2px; }
+.border-gold          { border-color: var(--gold) !important; }
+.hero-badge-text      { color: #f59e0b; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+.h1-typewriter        { min-height: 3.5em; }
+.dept-p               { font-size: .85rem; color: var(--text-s); }
+.btn-primary-custom   { background: var(--primary); border-color: var(--primary); }
+
+/* Gallery */
+.btn-load-more--sm { padding: 8px 20px; font-size: .82rem; }
+
+/* Labs */
+.lab-icon  { font-size: 2rem; margin-bottom: 10px; }
+.lab-badge { margin-top: 10px; }
+
+/* Admissionprocedure */
+.content-card { background: var(--sur); border: 1px solid var(--bdr); border-radius: var(--r-md); padding: 28px; }

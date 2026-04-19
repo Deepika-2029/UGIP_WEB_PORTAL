@@ -264,6 +264,88 @@ tbody tr:nth-child(even):hover td { background:var(--primary-xl); }
     .fee-item .fi-label { color:rgba(255,255,255,.72); }
     .fee-item .fi-val { font-family:'Nunito', sans-serif; font-weight:700; color:#f59e0b; }
 
+/* ─── Utility classes (replaces hostel.html inline styles) ─── */
+.mb-14 { margin-bottom: 14px; }
+.text-center { text-align: center; }
+
+.capacity-stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.capacity-num {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.capacity-num.blue   { color: var(--blue); }
+.capacity-num.purple { color: #a855f7; }
+.capacity-lbl {
+  font-size: .78rem;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.img-frame {
+  border-radius: var(--r3);
+  overflow: hidden;
+  box-shadow: var(--sh3);
+}
+.img-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hostel-grid--mt { margin-top: 28px; }
+
+.facility-heading {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.timing-icon-blue   { color: var(--blue);   margin-right: 6px; }
+.timing-icon-purple { color: #a855f7;       margin-right: 6px; }
+
+.girls-hostel-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.girls-hostel-placeholder span {
+  color: rgba(255,255,255,.5);
+  font-size: .9rem;
+}
+
+.fee-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.fee-icon {
+  margin-right: 8px;
+  color: #f59e0b;
+}
+.fee-note {
+  font-size: .75rem;
+  color: rgba(255,255,255,.5);
+  margin-top: 16px;
+  text-align: center;
+}
+.btn-full {
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+}
+
 /* ═══════════════════════════════════════════════════════
    RESPONSIVE — Mobile First (replaces shared.css)
    ═══════════════════════════════════════════════════════ */
@@ -350,7 +432,7 @@ tbody tr:nth-child(even):hover td { background:var(--primary-xl); }
   .filter-tag { font-size: .72rem; padding: 5px 8px; }
 }
 
-@media (max-width: 768px) { .hostel-grid { grid-template-columns: 1fr; } }
+/* duplicate @media (max-width:768px) .hostel-grid removed — already defined above */
 @media (max-width: 480px) {
   .fee-card { padding: 22px 18px; }
   .fee-item { flex-direction: column; gap: 4px; }

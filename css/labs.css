@@ -354,3 +354,8 @@ tbody tr:nth-child(even):hover td { background:var(--primary-xl); }
   .modal-row { gap: 8px; }
   .modal-icon { width: 28px; height: 28px; flex-shrink: 0; }
 }
+
+/* --- Utility classes (replaced inline styles) --- */
+.lab-icon { font-size: 2rem; margin-bottom: 10px; }
+.lab-badge { margin-top: 10px; }
+

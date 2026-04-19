@@ -1,45 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="UGIP Nainital – Photo Gallery">
-  <title>Gallery – UGIP Nainital</title>
+  <meta name="description" content="UGIP Nainital â€“ Photo Gallery">
+  <title>Gallery â€“ UGIP Nainital</title>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/gallery.css">
-  
-  <style>
-    :root{
-      --primary:#3b5a8a;--primary-2:#324e7a;--primary-d:#243659;
-      --primary-l:#e8eef6;--primary-xl:#f3f6fb;
-      --gold:#c0714f;--gold-d:#a85e3f;--gold-l:#fdf0eb;
-      --success:#2e7d52;--warning:#b45309;--error:#c0392b;--info:#2563a8;
-      --text:#1a2333;--text-s:#3d4e66;--text-m:#7a8ca3;--text-inv:#ffffff;
-      --sur:#ffffff;--sur-2:#f7f9fc;--sur-3:#edf1f7;
-      --bdr:#d0daeb;--bdr-s:#e8eef6;
-      --r-xs:3px;--r-sm:7px;--r-md:11px;--r-lg:16px;--r-xl:24px;
-      --sh-xs:0 1px 3px rgba(0,0,0,.06);--sh-sm:0 2px 8px rgba(0,0,0,.08);
-      --sh-md:0 6px 24px rgba(0,0,0,.10);--sh-lg:0 16px 48px rgba(0,0,0,.13);
-      --sh-b:0 8px 24px rgba(59,90,138,.28);
-      --t:.2s;--ease:cubic-bezier(.4,0,.2,1);
-      --max-w:1440px;--nav-h:64px;--topbar-h:44px;--header-h:108px;
-    }
-    .api-loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px 20px;color:var(--text-m);}
-    .api-loading .spin{width:28px;height:28px;border:3px solid var(--bdr);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;}
-    @keyframes spin{to{transform:rotate(360deg);}}
-    .api-error{text-align:center;padding:60px 20px;}
-    .api-error i{font-size:2.5rem;color:var(--error);display:block;margin-bottom:12px;}
-    /* Fallback placeholder for images without URL */
-    .masonry-placeholder{width:100%;min-height:180px;background:linear-gradient(135deg,var(--primary-d),var(--primary));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:8px;}
-    .masonry-placeholder i{font-size:2rem;opacity:.6;}
-    .masonry-placeholder span{font-size:.78rem;opacity:.7;}
-    .gallery-count-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
-    .gallery-count-bar span{font-size:.9rem;color:var(--text-m);}
-    .gallery-count-bar strong{color:var(--primary);}
-  </style>
 </head>
 <body>
 <div id="ugip-header"></div>
@@ -48,11 +18,11 @@
   <section class="page-hero">
     <div class="wrap">
       <a href="index.html" class="hero-breadcrumb"><i class="bi bi-house-fill"></i> Home &nbsp;/&nbsp; Gallery</a>
-      <h1>📸 UGIP Gallery</h1>
+      <h1>ðŸ“¸ UGIP Gallery</h1>
       <p>Explore our campus, academic facilities, workshops, events, and student life through our photo gallery.</p>
       <div class="hero-stats">
-        <div class="hero-stat"><div class="hero-stat-num" id="totalPhotos">—</div><div class="hero-stat-lbl">Photos</div></div>
-        <div class="hero-stat"><div class="hero-stat-num" id="totalCats">—</div><div class="hero-stat-lbl">Categories</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="totalPhotos">â€”</div><div class="hero-stat-lbl">Photos</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="totalCats">â€”</div><div class="hero-stat-lbl">Categories</div></div>
         <div class="hero-stat"><div class="hero-stat-num">Est. 1956</div><div class="hero-stat-lbl">Legacy</div></div>
       </div>
     </div>
@@ -65,17 +35,17 @@
       </div>
       <div class="gallery-count-bar">
         <span>Showing <strong id="galCount">0</strong> photos</span>
-        <button class="btn-load-more" id="loadMoreBtn" style="display:none;padding:8px 20px;font-size:.82rem;">
+        <button class="btn-load-more btn-load-more--sm hidden" id="loadMoreBtn">
           <i class="bi bi-plus-circle"></i> Load More
         </button>
       </div>
-      <div id="loadingGallery" class="api-loading"><div class="spin"></div> Loading gallery…</div>
-      <div class="masonry-grid" id="masonryGrid" style="display:none;"></div>
-      <div id="errorGallery" class="api-error" style="display:none;">
+      <div id="loadingGallery" class="api-loading"><div class="spin"></div> Loading galleryâ€¦</div>
+      <div class="masonry-grid hidden" id="masonryGrid"></div>
+      <div id="errorGallery" class="api-error hidden">
         <i class="bi bi-exclamation-circle"></i><p>Unable to load gallery. Please try again later.</p>
       </div>
       <div class="no-results" id="noResults">
-        <div class="no-results-icon">🔍</div>
+        <div class="no-results-icon">ðŸ”</div>
         <h3>No photos found</h3>
         <p>Try selecting a different category.</p>
       </div>
@@ -86,18 +56,18 @@
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lb-inner">
-    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-close" id="lbClose" aria-label="Close">âœ•</button>
     <div class="lb-img-wrap"><img id="lbImg" src="" alt=""></div>
     <div class="lb-info">
       <div class="lb-cat-pill" id="lbCat"></div>
       <div class="lb-title" id="lbTitle"></div>
-      <div class="lb-desc">UGIP Nainital — Est. 1956 · AICTE Approved</div>
-      <a id="lbDownload" class="lb-save-btn" download>📥 Download</a>
+      <div class="lb-desc">UGIP Nainital â€” Est. 1956 Â· AICTE Approved</div>
+      <a id="lbDownload" class="lb-save-btn" download>ðŸ“¥ Download</a>
       <div class="lb-nav">
-        <button class="lb-nav-btn" id="lbPrev">← Prev</button>
-        <button class="lb-nav-btn" id="lbNext">Next →</button>
+        <button class="lb-nav-btn" id="lbPrev">â† Prev</button>
+        <button class="lb-nav-btn" id="lbNext">Next â†’</button>
       </div>
-      <div class="lb-keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Navigate · <kbd>Esc</kbd> Close</div>
+      <div class="lb-keyboard-hint"><kbd>â†</kbd> <kbd>â†’</kbd> Navigate Â· <kbd>Esc</kbd> Close</div>
     </div>
   </div>
 </div>
@@ -135,19 +105,19 @@
   const lbDownload = document.getElementById('lbDownload');
 
 
-  /* ── Local image fallback (used when API not configured or fails) ── */
+  /* â”€â”€ Local image fallback (used when API not configured or fails) â”€â”€ */
   const ITEMS = [
     // CAMPUS
-    { src:'images/frontclg.JPG',    thumb:'images/frontclg.JPG',    title:'Front View – Main Building',   cat:'campus',    tall:false },
+    { src:'images/frontclg.JPG',    thumb:'images/frontclg.JPG',    title:'Front View â€“ Main Building',   cat:'campus',    tall:false },
     { src:'images/clgimg.JPG',      thumb:'images/clgimg.JPG',      title:'UGIP Campus',                   cat:'campus',    tall:true  },
-    { src:'images/back clg.JPG',    thumb:'images/back clg.JPG',    title:'Campus – Back View',            cat:'campus',    tall:false },
+    { src:'images/back clg.JPG',    thumb:'images/back clg.JPG',    title:'Campus â€“ Back View',            cat:'campus',    tall:false },
     { src:'images/back clg1.JPG',   thumb:'images/back clg1.JPG',   title:'Campus Rear Side',              cat:'campus',    tall:true  },
     { src:'images/clg pic.jpg',     thumb:'images/clg pic.jpg',     title:'Campus View',                   cat:'campus',    tall:false },
     { src:'images/clg pic 2.jpg',   thumb:'images/clg pic 2.jpg',   title:'College Premises',              cat:'campus',    tall:false },
     { src:'images/clg pic 3.jpg',   thumb:'images/clg pic 3.jpg',   title:'UGIP Grounds',                  cat:'campus',    tall:true  },
     { src:'images/gpn.JPG',         thumb:'images/gpn.JPG',         title:'GPN Block',                     cat:'campus',    tall:false },
     { src:'images/glh 1.jpg',       thumb:'images/glh 1.jpg',       title:'Lecture Hall',                  cat:'campus',    tall:false },
-    { src:'images/glh 2.jpg',       thumb:'images/glh 2.jpg',       title:'Lecture Hall – Interior',       cat:'campus',    tall:true  },
+    { src:'images/glh 2.jpg',       thumb:'images/glh 2.jpg',       title:'Lecture Hall â€“ Interior',       cat:'campus',    tall:true  },
     { src:'images/library1.JPG',    thumb:'images/library1.JPG',    title:'Central Library',               cat:'campus',    tall:false },
     { src:'images/lcollection1.jpg',thumb:'images/lcollection1.jpg',title:'Library Collection',            cat:'campus',    tall:true  },
     { src:'images/digital library.JPG',thumb:'images/digital library.JPG',title:'Digital Library',       cat:'campus',    tall:false },
@@ -198,12 +168,12 @@
 
 
     const CATS = {
-    all:       { label:'All',          icon:'🏛️' },
-    campus:    { label:'Campus',       icon:'🏫' },
-    academics: { label:'Academics',    icon:'📚' },
-    workshops: { label:'Workshops',    icon:'🔧' },
-    events:    { label:'Events',       icon:'🎉' },
-    sports:    { label:'Sports',       icon:'🏆' },
+    all:       { label:'All',          icon:'ðŸ›ï¸' },
+    campus:    { label:'Campus',       icon:'ðŸ«' },
+    academics: { label:'Academics',    icon:'ðŸ“š' },
+    workshops: { label:'Workshops',    icon:'ðŸ”§' },
+    events:    { label:'Events',       icon:'ðŸŽ‰' },
+    sports:    { label:'Sports',       icon:'ðŸ†' },
   };
 
   function loadLocalGallery() {
@@ -281,7 +251,7 @@
             <span class="m-cat-badge">${cat}</span>
           </div>
           <div class="m-actions">
-            <button class="m-action-btn" title="View">👁</button>
+            <button class="m-action-btn" title="View">ðŸ‘</button>
           </div>`;
       } else {
         item.innerHTML=`

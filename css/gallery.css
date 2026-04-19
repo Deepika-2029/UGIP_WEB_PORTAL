@@ -143,3 +143,34 @@ kbd{background:var(--sur-3);border:1px solid var(--bdr);border-radius:4px;paddin
 .sec{padding:72px 0;}
 .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;font-weight:600;font-size:.9rem;padding:12px 24px;border-radius:var(--r-lg);border:none;cursor:pointer;box-shadow:var(--sh-b);transition:background var(--t),transform var(--t);text-decoration:none;}
 .btn-primary:hover{background:var(--primary-2);transform:translateY(-2px);color:#fff;}
+
+/* === Extracted from embedded <style> block in gallery.html === */
+
+    :root{
+      --primary:#3b5a8a;--primary-2:#324e7a;--primary-d:#243659;
+      --primary-l:#e8eef6;--primary-xl:#f3f6fb;
+      --gold:#c0714f;--gold-d:#a85e3f;--gold-l:#fdf0eb;
+      --success:#2e7d52;--warning:#b45309;--error:#c0392b;--info:#2563a8;
+      --text:#1a2333;--text-s:#3d4e66;--text-m:#7a8ca3;--text-inv:#ffffff;
+      --sur:#ffffff;--sur-2:#f7f9fc;--sur-3:#edf1f7;
+      --bdr:#d0daeb;--bdr-s:#e8eef6;
+      --r-xs:3px;--r-sm:7px;--r-md:11px;--r-lg:16px;--r-xl:24px;
+      --sh-xs:0 1px 3px rgba(0,0,0,.06);--sh-sm:0 2px 8px rgba(0,0,0,.08);
+      --sh-md:0 6px 24px rgba(0,0,0,.10);--sh-lg:0 16px 48px rgba(0,0,0,.13);
+      --sh-b:0 8px 24px rgba(59,90,138,.28);
+      --t:.2s;--ease:cubic-bezier(.4,0,.2,1);
+      --max-w:1440px;--nav-h:64px;--topbar-h:44px;--header-h:108px;
+    }
+    .api-loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px 20px;color:var(--text-m);}
+    .api-loading .spin{width:28px;height:28px;border:3px solid var(--bdr);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .api-error{text-align:center;padding:60px 20px;}
+    .api-error i{font-size:2.5rem;color:var(--error);display:block;margin-bottom:12px;}
+    /* Fallback placeholder for images without URL */
+    .masonry-placeholder{width:100%;min-height:180px;background:linear-gradient(135deg,var(--primary-d),var(--primary));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:8px;}
+    .masonry-placeholder i{font-size:2rem;opacity:.6;}
+    .masonry-placeholder span{font-size:.78rem;opacity:.7;}
+    .gallery-count-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+    .gallery-count-bar span{font-size:.9rem;color:var(--text-m);}
+    .gallery-count-bar strong{color:var(--primary);}
+  
