@@ -1,0 +1,32 @@
+# .gitignore
+
+# Laravel / PHP
+.env
+**/vendor/
+**/node_modules/
+**/storage/*.key
+**/storage/framework/cache/data/*
+**/storage/framework/sessions/*
+**/storage/framework/testing/*
+**/storage/framework/views/*
+**/storage/logs/*
+**/storage/app/rate_limits/*
+
+# OS / Editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Temp / test files
+core/test_regex.php
+core/rebuild.php
+
+# Compiled / build artifacts
+public_html/mix-manifest.json
+
+# Termux / dev scripts
+system/start-termux.sh
+system/termux.dev
+system/install.lock

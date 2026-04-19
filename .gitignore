@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+
+# Virtual Environment
+venv/
+env/
+.env/
+ENV/
+
+# Environment Variables (sensitive!)
+.env
+*.env
+
+# Flask / SQLite
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Build & Dist
+dist/
+build/
+*.egg-info/
+
+# Node (if any)
+node_modules/
+npm-debug.log
+
+# Uploads / Media (optional - remove if you want to push uploads)
+uploads/
+media/

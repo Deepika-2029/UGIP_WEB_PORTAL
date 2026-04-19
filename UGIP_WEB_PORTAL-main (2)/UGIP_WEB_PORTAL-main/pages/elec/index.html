@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrical Engg.</title>
+    
+    
+    <link rel="stylesheet" href="/pages/elec/style.css">
+    
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/pages/elec/style.css">
+    <link rel="stylesheet" href="/assets/css/home.css">
+</head>
+<body class="has-fixed-nav">
+<!-- ══════════════════ SVG SPRITE ══════════════════ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- login -->
+  <symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+    <polyline points="10 17 15 12 10 7"></polyline>
+    <line x1="15" y1="12" x2="3" y2="12"></line>
+  </symbol>
+  <!-- info -->
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" y1="16" x2="12" y2="12"></line>
+    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+  </symbol>
+  <!-- megaphone/notices -->
+  <symbol id="i-notice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 11l19-9-9 19-2-8-8-2z"></path>
+  </symbol>
+  <!-- calendar -->
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+    <line x1="16" y1="2" x2="16" y2="6"></line>
+    <line x1="8" y1="2" x2="8" y2="6"></line>
+    <line x1="3" y1="10" x2="21" y2="10"></line>
+  </symbol>
+  <!-- download -->
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+    <polyline points="7 10 12 15 17 10"></polyline>
+    <line x1="12" y1="15" x2="12" y2="3"></line>
+  </symbol>
+  <!-- shield/admin -->
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+  </symbol>
+  <!-- images/gallery -->
+  <symbol id="i-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </symbol>
+  <!-- envelope -->
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+    <polyline points="22,6 12,13 2,6"></polyline>
+  </symbol>
+  <!-- pencil/apply -->
+  <symbol id="i-apply" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="20" x2="20" y2="20"></line>
+    <path d="M16 4l4 4-12 12H4v-4L16 4z"></path>
+  </symbol>
+  <!-- house -->
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+  </symbol>
+  <!-- building -->
+  <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="2" width="16" height="20" rx="1"></rect>
+    <line x1="9" y1="22" x2="9" y2="2"></line>
+    <line x1="4" y1="7" x2="9" y2="7"></line>
+    <line x1="4" y1="12" x2="9" y2="12"></line>
+    <line x1="4" y1="17" x2="9" y2="17"></line>
+    <line x1="14" y1="7" x2="20" y2="7"></line>
+    <line x1="14" y1="12" x2="20" y2="12"></line>
+  </symbol>
+  <!-- diagram/departments -->
+  <symbol id="i-dept" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+    <rect x="2" y="17" width="6" height="4" rx="1"></rect>
+    <rect x="16" y="17" width="6" height="4" rx="1"></rect>
+    <line x1="12" y1="7" x2="12" y2="12"></line>
+    <line x1="5" y1="17" x2="5" y2="14"></line>
+    <line x1="19" y1="17" x2="19" y2="14"></line>
+    <line x1="5" y1="14" x2="19" y2="14"></line>
+  </symbol>
+  <!-- campus -->
+  <symbol id="i-campus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <path d="M9 22V12h6v10"></path>
+    <polyline points="20 9 22 9"></polyline>
+  </symbol>
+  <!-- graduation cap -->
+  <symbol id="i-student" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+    <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+  </symbol>
+  <!-- briefcase -->
+  <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+    <line x1="12" y1="12" x2="12" y2="12"></line>
+  </symbol>
+  <!-- heart/life -->
+  <symbol id="i-life" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+  </symbol>
+  <!-- person -->
+  <symbol id="i-alumni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+    <circle cx="12" cy="7" r="4"></circle>
+  </symbol>
+  <!-- chevron down (caret) -->
+  <symbol id="i-chevdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </symbol>
+  <!-- file-text -->
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+    <polyline points="14 2 14 8 20 8"></polyline>
+    <line x1="16" y1="13" x2="8" y2="13"></line>
+    <line x1="16" y1="17" x2="8" y2="17"></line>
+    <polyline points="10 9 9 9 8 9"></polyline>
+  </symbol>
+  <!-- users -->
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="9" cy="7" r="4"></circle>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+  </symbol>
+  <!-- award -->
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="6"></circle>
+    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+  </symbol>
+  <!-- cpu -->
+  <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+    <rect x="9" y="9" width="6" height="6"></rect>
+    <line x1="9" y1="1" x2="9" y2="4"></line>
+    <line x1="15" y1="1" x2="15" y2="4"></line>
+    <line x1="9" y1="20" x2="9" y2="23"></line>
+    <line x1="15" y1="20" x2="15" y2="23"></line>
+    <line x1="20" y1="9" x2="23" y2="9"></line>
+    <line x1="20" y1="14" x2="23" y2="14"></line>
+    <line x1="1" y1="9" x2="4" y2="9"></line>
+    <line x1="1" y1="14" x2="4" y2="14"></line>
+  </symbol>
+  <!-- lightning/electrical -->
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+  </symbol>
+  <!-- laptop -->
+  <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+    <line x1="2" y1="20" x2="22" y2="20"></line>
+  </symbol>
+  <!-- gear/mechanical -->
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+  </symbol>
+  <!-- pill/pharmacy -->
+  <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.5 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7.5"></path>
+    <path d="M16 14l2.5 2.5M20.5 18.5l-4-4"></path>
+    <circle cx="17.5" cy="17.5" r="4.5"></circle>
+  </symbol>
+  <!-- flask -->
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3h6v6l4 9H5l4-9V3z"></path>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </symbol>
+  <!-- book -->
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+  </symbol>
+  <!-- wrench/tools -->
+  <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+  </symbol>
+  <!-- house-heart (hostel) -->
+  <symbol id="i-hostel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <path d="M12 17c0 0-4-2.5-4-5a2 2 0 0 1 4 0 2 2 0 0 1 4 0c0 2.5-4 5-4 5z"></path>
+  </symbol>
+  <!-- star (NSS/NCC/Toppers) -->
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </symbol>
+  <!-- controller/games -->
+  <symbol id="i-ctrl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="6" y1="12" x2="10" y2="12"></line>
+    <line x1="8" y1="10" x2="8" y2="14"></line>
+    <circle cx="15.5" cy="13" r=".5" fill="currentColor"></circle>
+    <circle cx="17.5" cy="11" r=".5" fill="currentColor"></circle>
+    <path d="M17 5H7a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V9a4 4 0 0 0-4-4z"></path>
+  </symbol>
+  <!-- cash -->
+  <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+    <line x1="1" y1="10" x2="23" y2="10"></line>
+  </symbol>
+  <!-- clipboard -->
+  <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+  </symbol>
+  <!-- bar-chart -->
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="20" x2="18" y2="10"></line>
+    <line x1="12" y1="20" x2="12" y2="4"></line>
+    <line x1="6" y1="20" x2="6" y2="14"></line>
+    <line x1="2" y1="20" x2="22" y2="20"></line>
+  </symbol>
+  <!-- arrow-up -->
+  <symbol id="i-arrup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="19" x2="12" y2="5"></line>
+    <polyline points="5 12 12 5 19 12"></polyline>
+  </symbol>
+  <!-- geo-alt / location -->
+  <symbol id="i-loc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </symbol>
+  <!-- telephone -->
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.1 2.4 1.2 3.49 1H6.5a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.59 8.91a16 16 0 0 0 6.07 6.07l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+  </symbol>
+  <!-- clock -->
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <polyline points="12 6 12 12 16 14"></polyline>
+  </symbol>
+  <!-- external link -->
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+    <polyline points="15 3 21 3 21 9"></polyline>
+    <line x1="10" y1="14" x2="21" y2="3"></line>
+  </symbol>
+  <!-- bell -->
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+  </symbol>
+  <!-- chevron right (small) -->
+  <symbol id="i-chevr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+  <!-- x / close -->
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"></line>
+    <line x1="6" y1="6" x2="18" y2="18"></line>
+  </symbol>
+  <!-- facebook -->
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+  </symbol>
+  <!-- linkedin -->
+  <symbol id="i-li" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+    <rect x="2" y="9" width="4" height="12"></rect>
+    <circle cx="4" cy="4" r="2"></circle>
+  </symbol>
+  <!-- twitter/x -->
+  <symbol id="i-tw" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+  </symbol>
+  <!-- youtube -->
+  <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path>
+    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff"></polygon>
+  </symbol>
+  <!-- instagram -->
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+  </symbol>
+  <!-- telegram -->
+  <symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"></path>
+  </symbol>
+  <!-- journal/study -->
+  <symbol id="i-journal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+  </symbol>
+</svg>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header class="site-header" id="siteHeader">
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="wrapN top-bar-inner">
+      <!-- Left -->
+      <div class="tb-group">
+       <a href="https://avb.gpnainital.com/" class="tb-link">
+  <svg class="ico">
+    <use href="#i-book"></use>
+  </svg> UGIP AV Book
+</a>
+
+        <a href="/about" class="tb-link"><svg class="ico">
+            <use href="#i-info"></use>
+          </svg> About</a>
+        <div class="tb-sep"></div>
+        <a href="/notices" class="tb-link"><svg class="ico">
+            <use href="#i-notice"></use>
+          </svg> Notices</a>
+        <div class="tb-sep"></div>
+        <a href="/events" class="tb-link"><svg class="ico">
+            <use href="#i-calendar"></use>
+          </svg> Events</a>
+        <div class="tb-sep"></div>
+        <a href="/downloads" class="tb-link"><svg class="ico">
+            <use href="#i-download"></use>
+          </svg> Downloads</a>
+      </div>
+      <!-- Right -->
+      <div class="tb-group" style="gap:4px;">
+        <a href="/admin/login" class="tb-admin tb-link"><svg class="ico">
+            <use href="#i-shield"></use>
+          </svg> Admin Panel</a>
+        <div class="tb-sep"></div>
+        <a href="/gallery" class="tb-link"><svg class="ico">
+            <use href="#i-gallery"></use>
+          </svg> Gallery</a>
+        <a href="/contact" class="tb-link"><svg class="ico">
+            <use href="#i-mail"></use>
+          </svg> Contact</a>
+        <div class="tb-sep"></div>
+        <div class="tb-socials">
+          <a href="#" class="tb-soc" title="Facebook"><svg class="ico">
+              <use href="#i-fb"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="LinkedIn"><svg class="ico">
+              <use href="#i-li"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="Twitter"><svg class="ico">
+              <use href="#i-tw"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="YouTube"><svg class="ico">
+              <use href="#i-yt"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="Instagram"><svg class="ico">
+              <use href="#i-ig"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="Telegram"><svg class="ico">
+              <use href="#i-tg"></use>
+            </svg></a>
+        </div>
+        <div class="tb-sep"></div>
+        <a href="https://ubterjeep.co.in/" class="tb-apply tb-link"><svg class="ico">
+            <use href="#i-apply"></use>
+          </svg> Apply Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="wrapN nav-inner">
+
+      <!-- Brand -->
+      <div class="brand">
+        <a class="brand-logo" href="/home">
+          <img src="[[site_logo]]" alt="UGIP Logo" class="" style="color: transparent;">
+          <div class="brand-text">
+            <div class="brand-name">UGIP</div>
+            <span class="brand-sub">Nainital · Uttarakhand</span>
+          </div>
+        </a>
+        <div class="brand-sep"></div>
+        <a class="affil" href="https://www.aicte.gov.in/" title="Affiliated by AICTE">
+          <img src="[[university_logo]]" alt="AICTE" class="" style="color: transparent;">
+          <div class="affil-lbl">Affiliated<br>by AICTE</div>
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Nav list -->
+      <ul class="nav-list" id="navList" role="list">
+
+        <!-- ── Drawer top panel (mobile only) ── -->
+        <li id="drawerTop" style="display: block; list-style: none;">
+          <div class="drawer-top">
+            <a class="drawer-brand" href="/home">
+              <img src="https://placehold.co/38x38/1560e8/ffffff?text=U" alt="UGIP">
+              <div>
+                <div class="drawer-brand-name">UGIP Nainital</div>
+                <div class="drawer-brand-sub">Est. 1956 · Uttarakhand</div>
+              </div>
+            </a>
+            <div class="drawer-cta-row">
+              <a href="/admin/login" class="d-admin-btn"><svg class="ico">
+                  <use href="#i-shield"></use>
+                </svg> Admin Panel</a>
+               <a href="https://avb.gpnainital.com/" class="tb-link">
+  <svg class="ico">
+    <use href="#i-book"></use>
+  </svg> UGIP AV Book
+</a>             
+            <div class="drawer-socials">
+              <a href="#" class="drawer-soc" title="Facebook"><svg class="ico">
+                  <use href="#i-fb"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="LinkedIn"><svg class="ico">
+                  <use href="#i-li"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="Twitter"><svg class="ico">
+                  <use href="#i-tw"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="YouTube"><svg class="ico">
+                  <use href="#i-yt"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="Instagram"><svg class="ico">
+                  <use href="#i-ig"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="Telegram"><svg class="ico">
+                  <use href="#i-tg"></use>
+                </svg></a>
+            </div>
+          </div>
+          <div class="drawer-quick">
+            <div class="quick-label">Quick Access</div>
+            <div class="quick-grid">
+              <a href="/about" class="quick-link"><svg class="ico">
+                  <use href="#i-info"></use>
+                </svg> About</a>
+              <a href="/notices" class="quick-link"><svg class="ico">
+                  <use href="#i-notice"></use>
+                </svg> Notices</a>
+              <a href="/events" class="quick-link"><svg class="ico">
+                  <use href="#i-calendar"></use>
+                </svg> Events</a>
+              <a href="/downloads" class="quick-link"><svg class="ico">
+                  <use href="#i-download"></use>
+                </svg> Downloads</a>
+              <a href="/gallery" class="quick-link"><svg class="ico">
+                  <use href="#i-gallery"></use>
+                </svg> Gallery</a>
+              <a href="/contact" class="quick-link"><svg class="ico">
+                  <use href="#i-mail"></use>
+                </svg> Contact</a>
+            </div>
+          </div>
+        </div></li>
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link is-active" href="/home">
+            <svg class="ico">
+              <use href="#i-home"></use>
+            </svg> Home
+          </a>
+        </li>
+
+        <!-- Institute -->
+        <li class="nav-item drop-wrap">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false">
+            <svg class="ico">
+              <use href="#i-building"></use>
+            </svg> Institute
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu">
+            <li><a href="/rules-regulations"><svg class="ico">
+                  <use href="#i-file"></use>
+                </svg> Rules &amp; Regulations</a></li>
+            <li><a href="/committees"><svg class="ico">
+                  <use href="#i-users"></use>
+                </svg> Committees</a></li>
+            <li><a href="/academicbody"><svg class="ico">
+                  <use href="#i-award"></use>
+                </svg> Academic Body</a></li>
+            <li><a href="/officestaff"><svg class="ico">
+                  <use href="#i-alumni"></use>
+                </svg> Office Staff</a></li>
+            <li><a href="/faculty"><svg class="ico">
+                  <use href="#i-student"></use>
+                </svg> Faculty</a></li>
+            <div class="drop-divider"></div>
+            <li><a href="/antiragging"><svg class="ico">
+                  <use href="#i-shield"></use>
+                </svg> Anti-Ragging</a></li>
+            <li><a href="https://avb.gpnainital.com/brochure.html"><svg class="ico">
+                  <use href="#i-file"></use>
+                </svg> Brochure</a></li>
+          </ul>
+        </li>
+        <!-- Departments -->
+        <li class="nav-item drop-wrap">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false">
+            <svg class="ico">
+              <use href="#i-dept"></use>
+            </svg> Departments
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu">
+            <li><a href="/elex"><svg class="ico">
+                  <use href="#i-cpu"></use>
+                </svg> Electronics Engg.</a></li>
+            <li><a href="/elec"><svg class="ico">
+                  <use href="#i-bolt"></use>
+                </svg> Electrical Engg.</a></li>
+            <li><a href="/it"><svg class="ico">
+                  <use href="#i-laptop"></use>
+                </svg> Information Technology</a></li>
+            <li><a href="/mech"><svg class="ico">
+                  <use href="#i-gear"></use>
+                </svg> Mechanical Engg.</a></li>
+            <li><a href="/civil"><svg class="ico">
+                  <use href="#i-building"></use>
+                </svg> Civil Engg.</a></li>
+            <li><a href="/pharma"><svg class="ico">
+                  <use href="#i-pill"></use>
+                </svg> Pharmacy</a></li>
+          </ul>
+        </li>
+
+        <!-- Campus -->
+        <li class="nav-item drop-wrap">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false">
+            <svg class="ico">
+              <use href="#i-campus"></use>
+            </svg> Campus
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu">
+            <li><a href="/labs"><svg class="ico">
+                  <use href="#i-flask"></use>
+                </svg> Laboratories</a></li>
+            <li><a href="/library"><svg class="ico">
+                  <use href="#i-book"></use>
+                </svg> Library</a></li>
+            <li><a href="/workshops"><svg class="ico">
+                  <use href="#i-tools"></use>
+                </svg> Workshops</a></li>
+            <li><a href="/hostel"><svg class="ico">
+                  <use href="#i-hostel"></use>
+                </svg> Hostel</a></li>
+            <div class="drop-divider"></div>
+            <li><a href="/nss"><svg class="ico">
+                  <use href="#i-star"></use>
+                </svg> NSS</a></li>
+            <li><a href="/ncc"><svg class="ico">
+                  <use href="#i-shield"></use>
+                </svg> NCC</a></li>
+             </ul>
+        </li>
+        <!-- Student -->
+        <li class="nav-item drop-wrap">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false">
+            <svg class="ico">
+              <use href="#i-student"></use>
+            </svg> Student
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu">
+            <li><a href="/admission"><svg class="ico">
+                  <use href="#i-apply"></use>
+                </svg> Admission</a></li>
+            <li><a href="https://ubter.in"><svg class="ico">
+                  <use href="#i-apply"></use>
+                </svg> Apply Now</a></li>
+            <li><a href="/scholarships"><svg class="ico">
+                  <use href="#i-cash"></use>
+                </svg> Scholarships</a></li>
+            <li><a href="/projects"><svg class="ico">
+                  <use href="#i-clip"></use>
+                </svg> Projects</a></li>
+            <li><a href="/study-materials"><svg class="ico">
+                  <use href="#i-journal"></use>
+                </svg> Study Materials</a></li>
+            <div class="drop-divider"></div>
+            <li><a href="/studentarea"><svg class="ico">
+                  <use href="#i-users"></use>
+                </svg> Student Area</a></li>
+                <li>
+  <a href="https://attendance.gpnainital.com/">
+    <svg class="ico">
+      <use href="#i-login"></use>
+    </svg> Attendance Login
+  </a>
+</li>
+            <li><a href="https://ubterex.in/studentlogin"><svg class="ico">
+                  <use href="#i-chart"></use>
+                </svg> Results</a></li>
+            <li><a href="/toppers"><svg class="ico">
+                  <use href="#i-star"></use>
+                </svg> Toppers</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/placements">
+            <svg class="ico">
+              <use href="#i-brief"></use>
+            </svg> Placements
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/lifeatugip">
+            <svg class="ico">
+              <use href="#i-life"></use>
+            </svg> Life at UGIP
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://alumni.gpnainital.com">
+            <svg class="ico">
+              <use href="#i-alumni"></use>
+            </svg> Alumni
+          </a>
+        </li>
+
+        <!-- Mobile Apply CTA -->
+        <li id="mApplyItem" style="display: block; list-style: none;">
+          <div class="m-apply-wrap">
+            <a href="https://ubterjeep.co.in/" class="m-apply-btn">
+              <svg class="ico">
+                <use href="#i-apply"></use>
+              </svg> Apply Now — 2026-27
+            </a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Drawer backdrop -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- ══════════════════════ DEMO HERO ══════════════════════ -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-badge" style="margin-bottom:20px;">
+      <svg class="ico" style="width:14px;height:14px;">
+        <use href="#i-award"></use>
+      </svg>
+      Govt. of Uttarakhand — AICTE Approved
+    </div>
+    <h1>Uttarakhand Government<br>Institute of Polytechnic<br>Nainital</h1>
+    <p>Shaping skilled engineers and pharmacists since 1956 — Nainital, Uttarakhand</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+
+    </div>
+  </div>
+</section>
+<main>
+  <!-- Introduction Section -->
+    <section class="py-5" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title text-start mb-4">Welcome to Electrical Engineering Department</h2>
+                    <p class="mb-4">
+                        The Department of Electrical Engineering at  is committed to 
+                        excellence in electrical engineering education and research. Established in 1995, our department 
+                        has been at the forefront of producing skilled electrical engineers who contribute significantly 
+                        to power systems, renewable energy, and industrial automation sectors.
+                    </p>
+                    <p class="mb-4">
+                        Our curriculum is designed to meet the evolving demands of the electrical industry, 
+                        with a focus on power generation, transmission, distribution, and utilization. We offer 
+                        state-of-the-art laboratories, experienced faculty, and industry collaborations to ensure 
+                        our students receive comprehensive education.
+                    </p>
+                    <p class="mb-0">
+                        Join us to embark on a journey of innovation, learning, and professional growth in the 
+                        dynamic field of electrical engineering.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1169&amp;q=80" alt="Electrical Engineering Lab" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Vision &amp; Mission</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="vision-mission-section text-center h-100">
+                        <i class="bi bi-lightning-charge-fill" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                        <h3 class="mb-3">Our Vision</h3>
+                        <p class="mb-0">
+                            To be a center of excellence in Electrical Engineering education, fostering innovation, 
+                            sustainable energy solutions, and ethical values to produce globally competent electrical engineers 
+                            who can contribute to power sector development and technological advancement.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="vision-mission-section text-center h-100">
+                        <i class="bi bi-bullseye" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                        <h3 class="mb-3">Our Mission</h3>
+                        <ul class="outcomes-list text-start">
+                            <li>Provide quality education in electrical engineering through industry-relevant curriculum</li>
+                            <li>Foster research in power systems, renewable energy, and smart grid technologies</li>
+                            <li>Develop technical and professional skills to meet global standards</li>
+                            <li>Promote ethical values and innovation in electrical system design</li>
+                            <li>Establish strong industry-academia collaborations for mutual growth</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-5" style="background-color: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Our Programs</h2>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header semester-header">
+                            <h3 class="mb-0 text-white">Diploma in Electrical Engineering</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-4">
+                                Our 3-year diploma program in Electrical Engineering is designed to provide students 
+                                with a strong foundation in electrical circuits, power systems, electrical machines, 
+                                and control systems. The curriculum covers both theoretical concepts and practical 
+                                applications, preparing students for successful careers in the electrical industry.
+                            </p>
+                            
+                            <h4 class="mb-3">Career Opportunities</h4>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-primary p-2">Power System Engineer</span>
+                                <span class="badge bg-primary p-2">Electrical Design Engineer</span>
+                                <span class="badge bg-primary p-2">Maintenance Engineer</span>
+                                <span class="badge bg-primary p-2">Renewable Energy Engineer</span>
+                                <span class="badge bg-primary p-2">Control Systems Engineer</span>
+                                <span class="badge bg-primary p-2">Project Engineer</span>
+                                <span class="badge bg-primary p-2">Testing &amp; Commissioning Engineer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Curriculum Section -->
+    <section id="curriculum" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Detailed Curriculum</h2>
+            <p class="text-center mb-5">Our comprehensive 3-year diploma program covers foundational engineering concepts in the first year and specialized electrical subjects in subsequent years.</p>
+            
+            <div class="course-highlight">
+                <h4><i class="bi bi-info-circle me-2"></i>Program Structure</h4>
+                <p class="mb-0">The Diploma in Electrical Engineering is a 3-year program divided into 6 semesters. The first year (Semesters 1 &amp; 2) covers common engineering fundamentals, while the remaining semesters focus on specialized electrical subjects.</p>
+            </div>
+            
+            <!-- Curriculum Accordion -->
+            <div class="accordion curriculum-accordion" id="curriculumAccordion">
+                
+                <!-- Semester 1 -->
+                <div class="accordion-item semester-card">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <span>1st Semester (Common to All Branches)</span>
+                            <span class="semester-badge">Foundation</span>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#curriculumAccordion">
+                        <div class="accordion-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Subjects:</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item subject-item">English &amp; Communication Skills – I</li>
+                                        <li class="list-group-item subject-item">Applied Mathematics – I</li>
+                                        <li class="list-group-item subject-item">Applied Physics – I</li>
+                                        <li class="list-group-item subject-item">Applied Chemistry – I</li>
+                                        <li class="list-group-item subject-item">Engineering Graphics – I</li>
+                                        <li class="list-group-item subject-item">Basic Electrical Engineering</li>
+                                        <li class="list-group-item subject-item">General Workshop Practice – I</li>
+                                        <li class="list-group-item subject-item">General Proficiency, Industrial Exposure</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Learning Outcomes:</h5>
+                                    <ul class="outcomes-list">
+                                        <li>Develop communication (listening, speaking, reading, writing) skills</li>
+                                        <li>Apply algebra, trigonometry, derivatives to solve engineering problems</li>
+                                        <li>Understand fundamentals of physics and chemistry applied in engineering</li>
+                                        <li>Learn basic electrical concepts, circuits, and components</li>
+                                        <li>Learn to create engineering drawings</li>
+                                        <li>Acquire basic workshop and practical technical skills</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Semester 2 -->
+                <div class="accordion-item semester-card">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <span>2nd Semester (Common to All Branches)</span>
+                            <span class="semester-badge">Foundation</span>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#curriculumAccordion">
+                        <div class="accordion-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Subjects:</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item subject-item">English &amp; Communication Skills – II</li>
+                                        <li class="list-group-item subject-item">Applied Mathematics – II</li>
+                                        <li class="list-group-item subject-item">Applied Physics – II</li>
+                                        <li class="list-group-item subject-item">Applied Chemistry – II</li>
+                                        <li class="list-group-item subject-item">Environmental Science &amp; Energy Management</li>
+                                        <li class="list-group-item subject-item">Engineering Graphics – II</li>
+                                        <li class="list-group-item subject-item">General Workshop Practice – II</li>
+                                        <li class="list-group-item subject-item">General Proficiency, Industrial Exposure</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Learning Outcomes:</h5>
+                                    <ul class="outcomes-list">
+                                        <li>Communicate fluently with improved writing, speaking &amp; listening skills</li>
+                                        <li>Apply integration, differential equations, coordinate geometry, statistics in engineering problems</li>
+                                        <li>Understand laws of physics and chemistry in engineering context</li>
+                                        <li>Acquire awareness of environment, energy use, and sustainability</li>
+                                        <li>Improve drawing and modeling skills</li>
+                                        <li>Apply workshop practices in real-world engineering tasks</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Semester 3 -->
+                <div class="accordion-item semester-card">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <span>3rd Semester (Electrical Engineering)</span>
+                            <span class="semester-badge">Specialization</span>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#curriculumAccordion">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th>Learning Outcomes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Electrical Circuits &amp; Networks</strong></td>
+                                            <td>Analyze DC and AC circuits using network theorems, understand resonance, coupled circuits, and three-phase systems.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Electrical Measurements &amp; Instrumentation</strong></td>
+                                            <td>Understand principles of electrical measurements, operation of various instruments, transducers, and measurement techniques.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Electromagnetic Theory</strong></td>
+                                            <td>Comprehend electrostatic fields, magnetostatic fields, electromagnetic induction, and Maxwell's equations.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Basic Electronics</strong></td>
+                                            <td>Understand semiconductor devices, diodes, transistors, amplifiers, oscillators, and digital electronics fundamentals.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Electrical Machines - I</strong></td>
+                                            <td>Study construction, operation, and characteristics of DC machines, single-phase transformers, and testing methods.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Workshop Practice - I</strong></td>
+                                            <td>Gain hands-on experience in electrical wiring, soldering, cable jointing, and basic electrical measurements.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Semester 4 -->
+                <div class="accordion-item semester-card">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <span>4th Semester (Electrical Engineering)</span>
+                            <span class="semester-badge">Specialization</span>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#curriculumAccordion">
+                        <div class="accordion-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Subjects:</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item subject-item">Electrical Machines - II</li>
+                                        <li class="list-group-item subject-item">Power Systems - I</li>
+                                        <li class="list-group-item subject-item">Control Systems</li>
+                                        <li class="list-group-item subject-item">Power Electronics</li>
+                                        <li class="list-group-item subject-item">Electrical Estimation &amp; Costing</li>
+                                        <li class="list-group-item subject-item">Workshop Practice - II</li>
+                                        <li class="list-group-item subject-item">Industrial Exposure</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Learning Outcomes:</h5>
+                                    <ul class="outcomes-list">
+                                        <li>Understand construction, operation, and testing of AC machines and special machines</li>
+                                        <li>Analyze power generation, transmission, distribution systems, and protection schemes</li>
+                                        <li>Design and analyze control systems for various applications</li>
+                                        <li>Design power electronic converters and understand their applications</li>
+                                        <li>Prepare electrical estimates and costing for domestic and industrial installations</li>
+                                        <li>Gain practical skills in electrical machine testing and maintenance</li>
+                                        <li>Connect theory with real-world industrial practices</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Semester 5 -->
+                <div class="accordion-item semester-card">
+                    <h2 class="accordion-header" id="headingFive">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                            <span>5th Semester (Electrical Engineering)</span>
+                            <span class="semester-badge">Advanced</span>
+                        </button>
+                    </h2>
+                    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#curriculumAccordion">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th>Learning Outcomes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Power Systems - II</strong></td>
+                                            <td>Analyze power system stability, load flow, economic operation, and understand HVDC transmission systems.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Renewable Energy Systems</strong></td>
+                                            <td>Understand solar, wind, biomass, and other renewable energy technologies, their integration with conventional systems.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Electrical Drives &amp; Traction</strong></td>
+                                            <td>Study various electrical drives, their control, and applications in industrial processes and electric traction.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Switchgear &amp; Protection</strong></td>
+                                            <td>Understand various switchgear equipment, protection relays, and design protection schemes for electrical systems.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Minor Project</strong></td>
+                                            <td>Apply knowledge to design and implement an electrical engineering project, from concept to prototype development.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Industrial Training</strong></td>
+                                            <td>Gain real industry exposure, apply theory in practice, work with power/electrical companies. Build employability skills &amp; professionalism.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Semester 6 -->
+                <div class="accordion-item semester-card">
+                    <h2 class="accordion-header" id="headingSix">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                            <span>6th Semester (Electrical Engineering)</span>
+                            <span class="semester-badge">Advanced</span>
+                        </button>
+                    </h2>
+                    <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#curriculumAccordion">
+                        <div class="accordion-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Subjects:</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item subject-item">Smart Grid Technologies</li>
+                                        <li class="list-group-item subject-item">Industrial Automation &amp; PLC</li>
+                                        <li class="list-group-item subject-item">Energy Management &amp; Audit</li>
+                                        <li class="list-group-item subject-item">Electrical Safety &amp; Standards</li>
+                                        <li class="list-group-item subject-item">Major Project</li>
+                                        <li class="list-group-item subject-item">Employability Skills</li>
+                                        <li class="list-group-item subject-item">Industrial Exposure, General Proficiency</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Learning Outcomes:</h5>
+                                    <ul class="outcomes-list">
+                                        <li>Understand smart grid components, communication technologies, and modern grid management</li>
+                                        <li>Program and implement PLC-based automation systems for industrial applications</li>
+                                        <li>Conduct energy audits and implement energy conservation measures</li>
+                                        <li>Apply electrical safety standards and practices in electrical installations</li>
+                                        <li>Undertake major projects addressing real-world community/industry needs</li>
+                                        <li>Develop employability skills: communication, teamwork, time management, interview preparation</li>
+                                        <li>Gain industrial exposure and workplace ethics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Projects Showcase -->
+    <section class="py-5" style="background-color: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Student Projects Showcase</h2>
+            <p class="text-center mb-4">Our students have developed innovative projects that demonstrate their technical skills and creativity in electrical engineering.</p>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="project-card">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1169&amp;q=80');"></div>
+                        <div class="project-content">
+                            <h5>Smart Energy Monitoring System</h5>
+                            <p>IoT-based real-time energy monitoring system with mobile app interface and analytics.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">IoT</span>
+                                <span class="project-tag">Energy Monitoring</span>
+                                <span class="project-tag">Smart Grid</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="project-card">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1581094792929-5fe5eed01aaf?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1170&amp;q=80');"></div>
+                        <div class="project-content">
+                            <h5>PLC-Based Industrial Automation</h5>
+                            <p>Automated control system for industrial processes using programmable logic controllers.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">PLC</span>
+                                <span class="project-tag">Automation</span>
+                                <span class="project-tag">Control Systems</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="project-card">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1170&amp;q=80');"></div>
+                        <div class="project-content">
+                            <h5>Solar Tracking System</h5>
+                            <p>Dual-axis solar tracker with maximum power point tracking for improved efficiency.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Renewable Energy</span>
+                                <span class="project-tag">Solar</span>
+                                <span class="project-tag">Embedded Systems</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="project-card">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1581094792910-5a3bc8e7af79?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1770&amp;q=80');"></div>
+                        <div class="project-content">
+                            <h5>Electric Vehicle Charging Station</h5>
+                            <p>Design and implementation of smart EV charging station with load management.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">EV</span>
+                                <span class="project-tag">Power Electronics</span>
+                                <span class="project-tag">IoT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Timeline Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Department Timeline &amp; Achievements</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1995</div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Department Established</h5>
+                            <p class="card-text">Electrical Engineering Department was established with an initial intake of 40 students.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2000</div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Electrical Machines Lab</h5>
+                            <p class="card-text">Advanced electrical machines laboratory established with state-of-the-art equipment.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2005</div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Power Systems Lab</h5>
+                            <p class="card-text">Dedicated power systems laboratory with simulation software and experimental setups.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2010</div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Industry Collaboration</h5>
+                            <p class="card-text">MoUs signed with leading power sector companies for student training and internships.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2015</div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Renewable Energy Focus</h5>
+                            <p class="card-text">Introduced renewable energy systems and smart grid technologies in curriculum.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2020</div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">PLC &amp; Automation Lab</h5>
+                            <p class="card-text">Established industrial automation laboratory with PLCs and SCADA systems.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2024</div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Smart Grid Lab</h5>
+                            <p class="card-text">Advanced smart grid laboratory with real-time monitoring and control systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="py-5" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title mb-5">Our Distinguished Faculty</h2>
+            
+            <!-- Faculty Cards Container -->
+            <div class="row">
+                
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 text-center">
+                            <img src="" class="card-img-top rounded-circle mx-auto mt-3" alt="" style="width: 150px; height: 150px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title"></h5>
+                                <p class="card-text text-muted"></p>
+                                <p class="small"></p>
+                                <p class="small"><i class="bi bi-briefcase"></i>  experience</p>
+                                <p class="small"><i class="bi bi-stars"></i> </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 text-center">
+                            <img src="assets/images/placeholder.jpg" class="card-img-top rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" alt="Faculty">
+                            <div class="card-body">
+                                <h5 class="card-title">Dr. Rajesh Kumar</h5>
+                                <p class="card-text text-muted">Professor &amp; HOD</p>
+                                <p class="small">Ph.D. Electrical Engineering</p>
+                                <p class="small"><i class="bi bi-briefcase"></i> 18 years experience</p>
+                                <p class="small"><i class="bi bi-stars"></i> Power Systems</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 text-center">
+                            <img src="assets/images/placeholder.jpg" class="card-img-top rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" alt="Faculty">
+                            <div class="card-body">
+                                <h5 class="card-title">Dr. Priya Sharma</h5>
+                                <p class="card-text text-muted">Professor</p>
+                                <p class="small">Ph.D. Electrical Machines</p>
+                                <p class="small"><i class="bi bi-briefcase"></i> 15 years experience</p>
+                                <p class="small"><i class="bi bi-stars"></i> Electrical Machines</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 text-center">
+                            <img src="assets/images/placeholder.jpg" class="card-img-top rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" alt="Faculty">
+                            <div class="card-body">
+                                <h5 class="card-title">Mr. Amit Patel</h5>
+                                <p class="card-text text-muted">Assistant Professor</p>
+                                <p class="small">M.Tech Power Electronics</p>
+                                <p class="small"><i class="bi bi-briefcase"></i> 10 years experience</p>
+                                <p class="small"><i class="bi bi-stars"></i> Power Electronics</p>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Electrical Engineering Department Facilities Section -->
+    <section id="electrical-facilities" class="features-section py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center fw-bold mb-3">Electrical Engineering Department Facilities</h2>
+            <p class="text-center mb-5">
+                State-of-the-art laboratories and workshops for comprehensive electrical engineering education.
+            </p>
+
+            <div class="row g-4">
+                
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="feature-card text-center p-4 shadow-sm rounded h-100">
+                            <i class="bi bi-lightning-charge-fill feature-icon text-warning mb-3 fs-2"></i>
+                            <h4 class="fw-bold"></h4>
+                            <p class="text-muted"></p>
+                            
+                            <p class="small"><strong>Incharge:</strong> </p>
+                            
+                        </div>
+                    </div>
+                    
+                
+                    <!-- Default labs if none in database -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="feature-card text-center p-4 shadow-sm rounded h-100">
+                            <i class="bi bi-lightning-charge-fill feature-icon text-warning mb-3 fs-2"></i>
+                            <h4 class="fw-bold">Electrical Machines Lab</h4>
+                            <p class="text-muted">Study of DC/AC motors, transformers, generators, and performance testing equipment.</p>
+                            <p class="small"><strong>Incharge:</strong> Dr. Priya Sharma</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="feature-card text-center p-4 shadow-sm rounded h-100">
+                            <i class="bi bi-diagram-2 feature-icon text-success mb-3 fs-2"></i>
+                            <h4 class="fw-bold">Power Systems Lab</h4>
+                            <p class="text-muted">Simulations and experiments on power generation, transmission, distribution, and protection systems.</p>
+                            <p class="small"><strong>Incharge:</strong> Dr. Rajesh Kumar</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="feature-card text-center p-4 shadow-sm rounded h-100">
+                            <i class="bi bi-cpu-fill feature-icon text-danger mb-3 fs-2"></i>
+                            <h4 class="fw-bold">Control Systems Lab</h4>
+                            <p class="text-muted">Practical training on control circuits, sensors, PLC programming, and industrial automation.</p>
+                            <p class="small"><strong>Incharge:</strong> Mr. Amit Patel</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="feature-card text-center p-4 shadow-sm rounded h-100">
+                            <i class="bi bi-sun-fill feature-icon text-warning mb-3 fs-2"></i>
+                            <h4 class="fw-bold">Renewable Energy Lab</h4>
+                            <p class="text-muted">Solar panels, wind energy simulators, and energy storage systems for green energy research.</p>
+                            <p class="small"><strong>Incharge:</strong> Dr. Suresh Kumar</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="feature-card text-center p-4 shadow-sm rounded h-100">
+                            <i class="bi bi-plug-fill feature-icon text-primary mb-3 fs-2"></i>
+                            <h4 class="fw-bold">Electrical Workshop</h4>
+                            <p class="text-muted">Hands-on training in electrical wiring, panel design, and troubleshooting.</p>
+                            <p class="small"><strong>Incharge:</strong> Mr. Ramesh Singh</p>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Toppers Section -->
+    
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Department Toppers</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Percentage</th>
+                            <th>Batch</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>%</td>
+                            <td></td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <!-- Brand & About -->
+      <div>
+        <div class="f-logo">
+          <img src="https://placehold.co/44x44/1560e8/ffffff?text=U" alt="UGIP">
+          <div>
+            <div class="f-logo-name">UGIP Nainital</div>
+            <div class="f-logo-sub">Est. 1956 · AICTE Approved</div>
+          </div>
+        </div>
+        <p class="f-about">One of the leading Polytechnic Colleges of Uttarakhand, committed to producing industry-ready engineers and pharmacists through quality technical education and holistic development.</p>
+        <div class="f-socials">
+          <a href="#" class="f-soc" title="Facebook"><svg class="ico"><use href="#i-fb"></use></svg></a>
+          <a href="#" class="f-soc" title="LinkedIn"><svg class="ico"><use href="#i-li"></use></svg></a>
+          <a href="#" class="f-soc" title="Twitter"><svg class="ico"><use href="#i-tw"></use></svg></a>
+          <a href="#" class="f-soc" title="YouTube"><svg class="ico"><use href="#i-yt"></use></svg></a>
+          <a href="#" class="f-soc" title="Instagram"><svg class="ico"><use href="#i-ig"></use></svg></a>
+          <a href="#" class="f-soc" title="Telegram"><svg class="ico"><use href="#i-tg"></use></svg></a>
+        </div>
+      </div>
+
+      <!-- Contact + Map -->
+      <div>
+        <h4>Get in Touch</h4>
+        <ul class="f-contact">
+          <li class="f-ci">
+            <div class="f-ci-icon"><svg class="ico"><use href="#i-loc"></use></svg></div>
+            <div class="f-ci-body">
+              <span class="f-ci-label">Address</span>
+              Sherwani, Nainital, Naina Range<br>Uttarakhand — 263001
+            </div>
+          </li>
+          <li class="f-ci">
+            <div class="f-ci-icon"><svg class="ico"><use href="#i-mail"></use></svg></div>
+            <div class="f-ci-body">
+              <span class="f-ci-label">Email</span>
+              <a href="mailto:info@gpnainital.ac.in">info@gpnainital.ac.in</a>
+            </div>
+          </li>
+          <li class="f-ci">
+            <div class="f-ci-icon"><svg class="ico"><use href="#i-phone"></use></svg></div>
+            <div class="f-ci-body">
+              <span class="f-ci-label">Phone</span>
+              <a href="tel:+919411158375">+91-09411158375</a>
+            </div>
+          </li>
+        </ul>
+        <div class="hours-badge">
+          <svg class="ico" style="width:13px;height:13px;"><use href="#i-clock"></use></svg>
+          Mon – Sat &nbsp;·&nbsp; 9:00 AM – 5:00 PM
+        </div>
+        <div class="f-map" style="margin-top:16px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3433.127166016087!2d79.4389184!3d29.3925477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a0a1b864c36a39:0xdb4310f3774ee640!2sGovernment%20Polytechnic%20Nainital!5e0!3m2!1sen!2sin" width="100%" height="160" style="border:0;" allowfullscreen="" loading="lazy" title="UGIP Map"></iframe>
+        </div>
+      </div>
+
+    <!-- Important Links -->
+<div>
+  <h4>Important Links</h4>
+  <ul class="f-links">
+    <li><a href="https://ubterex.in/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> UBTER, Roorkee</a></li>
+    <li><a href="https://www.aicte-india.org/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> AICTE</a></li>
+    <li><a href="https://www.aicte-india.org/prmportal_enu/start.swe" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> AICTE Web Portal</a></li>
+    <li><a href="https://scholarships.gov.in/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> NSP Portal</a></li>
+    <li><a href="https://ekosh.uk.gov.in/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> Core Treasury Uttarakhand</a></li>
+    <li><a href="https://www.pci.nic.in/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> PCI</a></li>
+    <li><a href="https://www.governmentjobs.com/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> Formats-Staff</a></li>
+    <li><a href="https://www.boatnr.org/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> Apprenticeship</a></li>
+    <li><a href="https://ukdte.in/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> UKDTE</a></li>
+    <li><a href="https://uktenders.gov.in/" target="_blank"><svg class="ico"><use href="#i-ext"></use></svg> Tender</a></li>
+  </ul>
+</div>
+
+<!-- Quick Links -->
+<div>
+  <h4>Quick Links</h4>
+  <ul class="f-links" id="footerQuickLinks">
+    <li><a href="/home"><svg class="ico"><use href="#i-home"></use></svg> Home</a></li>
+    <li><a href="/about"><svg class="ico"><use href="#i-info"></use></svg> About Us</a></li>
+    <li><a href="/admission"><svg class="ico"><use href="#i-apply"></use></svg> Admissions</a></li>
+    <li><a href="/placements"><svg class="ico"><use href="#i-brief"></use></svg> Placements</a></li>
+    <li><a href="/contact"><svg class="ico"><use href="#i-mail"></use></svg> Contact Us</a></li>
+  </ul>
+</div>
+
+<!-- Resources -->
+<div>
+  <h4>Resources</h4>
+  <ul class="f-links">
+    <li><a href="/study-materials"><svg class="ico"><use href="#i-journal"></use></svg> Study Materials</a></li>
+    <li><a href="/labs"><svg class="ico"><use href="#i-flask"></use></svg> Laboratories</a></li>
+    <li><a href="/library"><svg class="ico"><use href="#i-book"></use></svg> Library</a></li>
+    <li><a href="/workshops"><svg class="ico"><use href="#i-tools"></use></svg> Workshops</a></li>
+    <li><a href="/notices"><svg class="ico"><use href="#i-bell"></use></svg> Notices</a></li>
+    <li><a href="/events"><svg class="ico"><use href="#i-calendar"></use></svg> Events</a></li>
+  </ul>
+</div>
+
+    </div><!-- /footer-grid -->
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>© 2026 Uttarakhand Government Institute of Polytechnic, Nainital. All rights reserved.</p>
+      <p>Designed &amp; developed by <strong>UGIP IT Department</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="btt" aria-label="Back to top">
+  <svg class="ico"><use href="#i-arrup"></use></svg>
+</button>
+    
+    <script src="/pages/elec/script.js"></script>
+    <script src="/assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="/pages/elec/script.js"></script>
+</body>
+</html>

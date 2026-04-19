@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<?xml encoding="UTF-8"><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events</title>
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/pages/events/style.css">
+    <link rel="stylesheet" href="/assets/css/home.css">
+</head>
+<body class="has-fixed-nav">
+
+
+
+    
+    
+    
+    
+
+
+<!-- &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; SVG SPRITE &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" data-cms-el="svg-9d4z4pi">
+  <!-- login -->
+  <symbol id="i-login" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-v0obbu5">
+    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" data-cms-el="path-3asv5no"></path>
+    <polyline points="10 17 15 12 10 7" data-cms-el="polyline-3ypf2ko"></polyline>
+    <line x1="15" y1="12" x2="3" y2="12" data-cms-el="line-hq0ppck"></line>
+  </symbol>
+  <!-- info -->
+  <symbol id="i-info" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-ntkh2b4">
+    <circle cx="12" cy="12" r="10" data-cms-el="circle-bt28yh6"></circle>
+    <line x1="12" y1="16" x2="12" y2="12" data-cms-el="line-vqn36bq"></line>
+    <line x1="12" y1="8" x2="12.01" y2="8" data-cms-el="line-9bvslz7"></line>
+  </symbol>
+  <!-- megaphone/notices -->
+  <symbol id="i-notice" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-p82b0ai">
+    <path d="M3 11l19-9-9 19-2-8-8-2z" data-cms-el="path-v2op4hg"></path>
+  </symbol>
+  <!-- calendar -->
+  <symbol id="i-calendar" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-2wz4nke">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" data-cms-el="rect-sl0cg4c"></rect>
+    <line x1="16" y1="2" x2="16" y2="6" data-cms-el="line-att6lnn"></line>
+    <line x1="8" y1="2" x2="8" y2="6" data-cms-el="line-zk75797"></line>
+    <line x1="3" y1="10" x2="21" y2="10" data-cms-el="line-3zgqf0n"></line>
+  </symbol>
+  <!-- download -->
+  <symbol id="i-download" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-ex5nx5x">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" data-cms-el="path-25euhkv"></path>
+    <polyline points="7 10 12 15 17 10" data-cms-el="polyline-6kdilwn"></polyline>
+    <line x1="12" y1="15" x2="12" y2="3" data-cms-el="line-4s96sff"></line>
+  </symbol>
+  <!-- shield/admin -->
+  <symbol id="i-shield" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-eswi9ic">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" data-cms-el="path-mdp7olv"></path>
+  </symbol>
+  <!-- images/gallery -->
+  <symbol id="i-gallery" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-tmqzxe2">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" data-cms-el="rect-x9hjjmy"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5" data-cms-el="circle-otexfrb"></circle>
+    <polyline points="21 15 16 10 5 21" data-cms-el="polyline-m1jbai2"></polyline>
+  </symbol>
+  <!-- envelope -->
+  <symbol id="i-mail" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-wp529a1">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" data-cms-el="path-566hw17"></path>
+    <polyline points="22,6 12,13 2,6" data-cms-el="polyline-liwau4i"></polyline>
+  </symbol>
+  <!-- pencil/apply -->
+  <symbol id="i-apply" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-3p9toxf">
+    <line x1="12" y1="20" x2="20" y2="20" data-cms-el="line-jt8nz0w"></line>
+    <path d="M16 4l4 4-12 12H4v-4L16 4z" data-cms-el="path-jdo3lkh"></path>
+  </symbol>
+  <!-- house -->
+  <symbol id="i-home" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-q5ke5yh">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" data-cms-el="path-mlcot92"></path>
+    <polyline points="9 22 9 12 15 12 15 22" data-cms-el="polyline-v4tlvoe"></polyline>
+  </symbol>
+  <!-- building -->
+  <symbol id="i-building" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-y9lqy6t">
+    <rect x="4" y="2" width="16" height="20" rx="1" data-cms-el="rect-u582gb1"></rect>
+    <line x1="9" y1="22" x2="9" y2="2" data-cms-el="line-9dhwcr1"></line>
+    <line x1="4" y1="7" x2="9" y2="7" data-cms-el="line-hnm1a3b"></line>
+    <line x1="4" y1="12" x2="9" y2="12" data-cms-el="line-mx3zlu3"></line>
+    <line x1="4" y1="17" x2="9" y2="17" data-cms-el="line-9tsayrf"></line>
+    <line x1="14" y1="7" x2="20" y2="7" data-cms-el="line-l98x087"></line>
+    <line x1="14" y1="12" x2="20" y2="12" data-cms-el="line-5mgcy96"></line>
+  </symbol>
+  <!-- diagram/departments -->
+  <symbol id="i-dept" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-fv7hq52">
+    <rect x="9" y="3" width="6" height="4" rx="1" data-cms-el="rect-87f62aj"></rect>
+    <rect x="2" y="17" width="6" height="4" rx="1" data-cms-el="rect-yiqrty5"></rect>
+    <rect x="16" y="17" width="6" height="4" rx="1" data-cms-el="rect-z6tl3jr"></rect>
+    <line x1="12" y1="7" x2="12" y2="12" data-cms-el="line-u0wfyyy"></line>
+    <line x1="5" y1="17" x2="5" y2="14" data-cms-el="line-g7k240u"></line>
+    <line x1="19" y1="17" x2="19" y2="14" data-cms-el="line-gfn50xo"></line>
+    <line x1="5" y1="14" x2="19" y2="14" data-cms-el="line-uu5cydu"></line>
+  </symbol>
+  <!-- campus -->
+  <symbol id="i-campus" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-ytbe59k">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" data-cms-el="path-26l7p3w"></path>
+    <path d="M9 22V12h6v10" data-cms-el="path-ov90qtw"></path>
+    <polyline points="20 9 22 9" data-cms-el="polyline-yxizhwk"></polyline>
+  </symbol>
+  <!-- graduation cap -->
+  <symbol id="i-student" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-ap99juk">
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z" data-cms-el="path-z7083fa"></path>
+    <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" data-cms-el="path-hb9i7h0"></path>
+  </symbol>
+  <!-- briefcase -->
+  <symbol id="i-brief" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-crvpla7">
+    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" data-cms-el="rect-vik7mcr"></rect>
+    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" data-cms-el="path-1dwyuye"></path>
+    <line x1="12" y1="12" x2="12" y2="12" data-cms-el="line-y0pfxki"></line>
+  </symbol>
+  <!-- heart/life -->
+  <symbol id="i-life" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-6ctokzz">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" data-cms-el="path-9d3ljhk"></path>
+  </symbol>
+  <!-- person -->
+  <symbol id="i-alumni" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-u8fwy54">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" data-cms-el="path-dzuw45h"></path>
+    <circle cx="12" cy="7" r="4" data-cms-el="circle-pedp098"></circle>
+  </symbol>
+  <!-- chevron down (caret) -->
+  <symbol id="i-chevdown" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-zcj7oo7">
+    <polyline points="6 9 12 15 18 9" data-cms-el="polyline-oxenopc"></polyline>
+  </symbol>
+  <!-- file-text -->
+  <symbol id="i-file" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-tixrcra">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-cms-el="path-ejq50fe"></path>
+    <polyline points="14 2 14 8 20 8" data-cms-el="polyline-cwwviti"></polyline>
+    <line x1="16" y1="13" x2="8" y2="13" data-cms-el="line-ndannol"></line>
+    <line x1="16" y1="17" x2="8" y2="17" data-cms-el="line-xctwm48"></line>
+    <polyline points="10 9 9 9 8 9" data-cms-el="polyline-yn1wm43"></polyline>
+  </symbol>
+  <!-- users -->
+  <symbol id="i-users" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-ienj5xl">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" data-cms-el="path-yemxok5"></path>
+    <circle cx="9" cy="7" r="4" data-cms-el="circle-xv50y7e"></circle>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" data-cms-el="path-ldgfgpu"></path>
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" data-cms-el="path-kw21kf5"></path>
+  </symbol>
+  <!-- award -->
+  <symbol id="i-award" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-e6fagik">
+    <circle cx="12" cy="8" r="6" data-cms-el="circle-i6ywq4m"></circle>
+    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" data-cms-el="path-gyterz4"></path>
+  </symbol>
+  <!-- cpu -->
+  <symbol id="i-cpu" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-dlejpgr">
+    <rect x="4" y="4" width="16" height="16" rx="2" data-cms-el="rect-izfhpt2"></rect>
+    <rect x="9" y="9" width="6" height="6" data-cms-el="rect-1tv7apk"></rect>
+    <line x1="9" y1="1" x2="9" y2="4" data-cms-el="line-agiptm7"></line>
+    <line x1="15" y1="1" x2="15" y2="4" data-cms-el="line-25w5apf"></line>
+    <line x1="9" y1="20" x2="9" y2="23" data-cms-el="line-nfo3sex"></line>
+    <line x1="15" y1="20" x2="15" y2="23" data-cms-el="line-rohrfv5"></line>
+    <line x1="20" y1="9" x2="23" y2="9" data-cms-el="line-ep3y9t2"></line>
+    <line x1="20" y1="14" x2="23" y2="14" data-cms-el="line-ut9mla2"></line>
+    <line x1="1" y1="9" x2="4" y2="9" data-cms-el="line-wnstlb3"></line>
+    <line x1="1" y1="14" x2="4" y2="14" data-cms-el="line-hcpaf62"></line>
+  </symbol>
+  <!-- lightning/electrical -->
+  <symbol id="i-bolt" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-m7m702u">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" data-cms-el="polygon-78lbpdz"></polygon>
+  </symbol>
+  <!-- laptop -->
+  <symbol id="i-laptop" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-89plwfq">
+    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" data-cms-el="rect-knizjm1"></rect>
+    <line x1="2" y1="20" x2="22" y2="20" data-cms-el="line-rucuwv3"></line>
+  </symbol>
+  <!-- gear/mechanical -->
+  <symbol id="i-gear" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-36qbtth">
+    <circle cx="12" cy="12" r="3" data-cms-el="circle-5ba1rl0"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" data-cms-el="path-a4kdjh9"></path>
+  </symbol>
+  <!-- pill/pharmacy -->
+  <symbol id="i-pill" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-mii9fyc">
+    <path d="M10.5 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7.5" data-cms-el="path-qr187q9"></path>
+    <path d="M16 14l2.5 2.5M20.5 18.5l-4-4" data-cms-el="path-n79bf5d"></path>
+    <circle cx="17.5" cy="17.5" r="4.5" data-cms-el="circle-l26agko"></circle>
+  </symbol>
+  <!-- flask -->
+  <symbol id="i-flask" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-5laz7mh">
+    <path d="M9 3h6v6l4 9H5l4-9V3z" data-cms-el="path-3mttxx9"></path>
+    <line x1="3" y1="18" x2="21" y2="18" data-cms-el="line-i66rqaq"></line>
+  </symbol>
+  <!-- book -->
+  <symbol id="i-book" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-t00kddb">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" data-cms-el="path-98duu2e"></path>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" data-cms-el="path-16ucr3c"></path>
+  </symbol>
+  <!-- wrench/tools -->
+  <symbol id="i-tools" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-n2le3s4">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" data-cms-el="path-n1y55hk"></path>
+  </symbol>
+  <!-- house-heart (hostel) -->
+  <symbol id="i-hostel" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-80dlood">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" data-cms-el="path-nixw6mo"></path>
+    <path d="M12 17c0 0-4-2.5-4-5a2 2 0 0 1 4 0 2 2 0 0 1 4 0c0 2.5-4 5-4 5z" data-cms-el="path-1cg6hom"></path>
+  </symbol>
+  <!-- star (NSS/NCC/Toppers) -->
+  <symbol id="i-star" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-n0qocfv">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" data-cms-el="polygon-ikwprz0"></polygon>
+  </symbol>
+  <!-- controller/games -->
+  <symbol id="i-ctrl" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-ukxo9v5">
+    <line x1="6" y1="12" x2="10" y2="12" data-cms-el="line-ky0v01h"></line>
+    <line x1="8" y1="10" x2="8" y2="14" data-cms-el="line-2cn21wy"></line>
+    <circle cx="15.5" cy="13" r=".5" fill="currentColor" data-cms-el="circle-7g0blz8"></circle>
+    <circle cx="17.5" cy="11" r=".5" fill="currentColor" data-cms-el="circle-ce7oloe"></circle>
+    <path d="M17 5H7a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V9a4 4 0 0 0-4-4z" data-cms-el="path-qz3gefm"></path>
+  </symbol>
+  <!-- cash -->
+  <symbol id="i-cash" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-otqzgmr">
+    <rect x="1" y="4" width="22" height="16" rx="2" ry="2" data-cms-el="rect-l7wvq76"></rect>
+    <line x1="1" y1="10" x2="23" y2="10" data-cms-el="line-3vh0n66"></line>
+  </symbol>
+  <!-- clipboard -->
+  <symbol id="i-clip" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-lrfde1g">
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" data-cms-el="path-r0u367j"></path>
+    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" data-cms-el="rect-2wx5dni"></rect>
+  </symbol>
+  <!-- bar-chart -->
+  <symbol id="i-chart" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-4vv4mpd">
+    <line x1="18" y1="20" x2="18" y2="10" data-cms-el="line-9k76e5j"></line>
+    <line x1="12" y1="20" x2="12" y2="4" data-cms-el="line-a51xvnk"></line>
+    <line x1="6" y1="20" x2="6" y2="14" data-cms-el="line-94o6gve"></line>
+    <line x1="2" y1="20" x2="22" y2="20" data-cms-el="line-l0wfnsc"></line>
+  </symbol>
+  <!-- arrow-up -->
+  <symbol id="i-arrup" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-hyydlt7">
+    <line x1="12" y1="19" x2="12" y2="5" data-cms-el="line-zdfo049"></line>
+    <polyline points="5 12 12 5 19 12" data-cms-el="polyline-6p2f1ge"></polyline>
+  </symbol>
+  <!-- geo-alt / location -->
+  <symbol id="i-loc" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-w2f9hp8">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" data-cms-el="path-ypwkgny"></path>
+    <circle cx="12" cy="10" r="3" data-cms-el="circle-rai47qf"></circle>
+  </symbol>
+  <!-- telephone -->
+  <symbol id="i-phone" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-4bi3bcu">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.1 2.4 1.2 3.49 1H6.5a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.59 8.91a16 16 0 0 0 6.07 6.07l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" data-cms-el="path-630eki7"></path>
+  </symbol>
+  <!-- clock -->
+  <symbol id="i-clock" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-y6cywn9">
+    <circle cx="12" cy="12" r="10" data-cms-el="circle-ikga12l"></circle>
+    <polyline points="12 6 12 12 16 14" data-cms-el="polyline-dewzj4k"></polyline>
+  </symbol>
+  <!-- external link -->
+  <symbol id="i-ext" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-4bg7dhh">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" data-cms-el="path-qyffpbm"></path>
+    <polyline points="15 3 21 3 21 9" data-cms-el="polyline-phhu0hn"></polyline>
+    <line x1="10" y1="14" x2="21" y2="3" data-cms-el="line-um89l6t"></line>
+  </symbol>
+  <!-- bell -->
+  <symbol id="i-bell" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-dkhp711">
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" data-cms-el="path-e2cjx87"></path>
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" data-cms-el="path-1lmsfb1"></path>
+  </symbol>
+  <!-- chevron right (small) -->
+  <symbol id="i-chevr" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-sxxhl5a">
+    <polyline points="9 18 15 12 9 6" data-cms-el="polyline-wic16li"></polyline>
+  </symbol>
+  <!-- x / close -->
+  <symbol id="i-x" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-dix9a8m">
+    <line x1="18" y1="6" x2="6" y2="18" data-cms-el="line-bay8vtj"></line>
+    <line x1="6" y1="6" x2="18" y2="18" data-cms-el="line-n07cjkh"></line>
+  </symbol>
+  <!-- facebook -->
+  <symbol id="i-fb" viewbox="0 0 24 24" fill="currentColor" data-cms-el="symbol-nruk380">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" data-cms-el="path-z0j4a60"></path>
+  </symbol>
+  <!-- linkedin -->
+  <symbol id="i-li" viewbox="0 0 24 24" fill="currentColor" data-cms-el="symbol-kpuacuo">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" data-cms-el="path-zwmbxwn"></path>
+    <rect x="2" y="9" width="4" height="12" data-cms-el="rect-wdkkgcc"></rect>
+    <circle cx="4" cy="4" r="2" data-cms-el="circle-92r1lcw"></circle>
+  </symbol>
+  <!-- twitter/x -->
+  <symbol id="i-tw" viewbox="0 0 24 24" fill="currentColor" data-cms-el="symbol-dejt5ix">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" data-cms-el="path-hkigfry"></path>
+  </symbol>
+  <!-- youtube -->
+  <symbol id="i-yt" viewbox="0 0 24 24" fill="currentColor" data-cms-el="symbol-av9e2uv">
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" data-cms-el="path-609kqyh"></path>
+    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff" data-cms-el="polygon-s469p1y"></polygon>
+  </symbol>
+  <!-- instagram -->
+  <symbol id="i-ig" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-kwb7gw0">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" data-cms-el="rect-3wd0153"></rect>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" data-cms-el="path-d62ccko"></path>
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" data-cms-el="line-1dai8tf"></line>
+  </symbol>
+  <!-- telegram -->
+  <symbol id="i-tg" viewbox="0 0 24 24" fill="currentColor" data-cms-el="symbol-xl4hnun">
+    <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" data-cms-el="path-miruj8d"></path>
+  </symbol>
+  <!-- journal/study -->
+  <symbol id="i-journal" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-cms-el="symbol-kof6kyq">
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" data-cms-el="path-z4q4vmw"></path>
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" data-cms-el="path-tn3da1p"></path>
+  </symbol>
+</svg>
+
+<!-- &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; HEADER &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
+<header class="site-header" id="siteHeader" data-cms-el="el-q6lpb28o">
+
+  <!-- Top Bar -->
+  <div class="top-bar" data-cms-el="el-cbx69x0c">
+    <div class="wrapN top-bar-inner" data-cms-el="el-ln7qejgn">
+      <!-- Left -->
+      <div class="tb-group" data-cms-el="el-9z45c1l0">
+       <a href="https://avb.gpnainital.com/" class="tb-link" data-cms-el="el-8mvr36uw">
+  <svg class="ico">
+    <use href="#i-book"></use>
+  </svg> UGIP AV Book
+</a>
+
+        <a href="/about" class="tb-link" data-cms-el="el-sb4ilmrr"><svg class="ico">
+            <use href="#i-info"></use>
+          </svg> About</a>
+        <div class="tb-sep" data-cms-el="el-12kcnty5"></div>
+        <a href="/notices" class="tb-link" data-cms-el="el-akqschbf"><svg class="ico">
+            <use href="#i-notice"></use>
+          </svg> Notices</a>
+        <div class="tb-sep" data-cms-el="el-kosnr3a1"></div>
+        <a href="/events" class="tb-link" data-cms-el="el-ahqykhgq"><svg class="ico">
+            <use href="#i-calendar"></use>
+          </svg> Events</a>
+        <div class="tb-sep" data-cms-el="el-10ml6cyx"></div>
+        <a href="/downloads" class="tb-link" data-cms-el="el-mnpqz6g3"><svg class="ico">
+            <use href="#i-download"></use>
+          </svg> Downloads</a>
+      </div>
+      <!-- Right -->
+      <div class="tb-group" style="gap:4px;" data-cms-el="el-gjwkvnva">
+        <a href="/admin/login" class="tb-admin tb-link" data-cms-el="el-ar2h2gu6"><svg class="ico">
+            <use href="#i-shield"></use>
+          </svg> Admin Panel</a>
+        <div class="tb-sep" data-cms-el="el-hmiqrtx9"></div>
+        <a href="/gallery" class="tb-link" data-cms-el="el-ghdmpmgu"><svg class="ico">
+            <use href="#i-gallery"></use>
+          </svg> Gallery</a>
+        <a href="/contact" class="tb-link" data-cms-el="el-vidqz6fc"><svg class="ico">
+            <use href="#i-mail"></use>
+          </svg> Contact</a>
+        <div class="tb-sep" data-cms-el="el-v6sm4qd6"></div>
+        <div class="tb-socials" data-cms-el="el-evqz1i9f">
+          <a href="#" class="tb-soc" title="Facebook" data-cms-el="el-t0lxw8w8"><svg class="ico">
+              <use href="#i-fb"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="LinkedIn" data-cms-el="el-ffllk0ho"><svg class="ico">
+              <use href="#i-li"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="Twitter" data-cms-el="el-crmt4201"><svg class="ico">
+              <use href="#i-tw"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="YouTube" data-cms-el="el-q6s76ga0"><svg class="ico">
+              <use href="#i-yt"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="Instagram" data-cms-el="el-fd4rtcm8"><svg class="ico">
+              <use href="#i-ig"></use>
+            </svg></a>
+          <a href="#" class="tb-soc" title="Telegram" data-cms-el="el-csis9221"><svg class="ico">
+              <use href="#i-tg"></use>
+            </svg></a>
+        </div>
+        <div class="tb-sep" data-cms-el="el-p4n2zrp4"></div>
+        <a href="https://ubterjeep.co.in/" class="tb-apply tb-link" data-cms-el="el-522oaye8"><svg class="ico">
+            <use href="#i-apply"></use>
+          </svg> Apply Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar" aria-label="Main navigation" data-cms-el="el-s3ff3y6s">
+    <div class="wrapN nav-inner" data-cms-el="el-pbs1zi7w">
+
+      <!-- Brand -->
+      <div class="brand" data-cms-el="el-p92c8ke1">
+        <a class="brand-logo" href="/home" data-cms-el="el-3meiojxi">
+          <img src="%5B%5Bsite_logo%5D%5D" alt="UGIP Logo" class="" style="color: transparent;" data-cms-el="el-19rw0r0c">
+          <div class="brand-text" data-cms-el="el-yc1pq518">
+            <div class="brand-name" data-cms-el="el-l3k0bob2">UGIP</div>
+            <span class="brand-sub" data-cms-el="el-k3yot0mn">Nainital &middot; Uttarakhand</span>
+          </div>
+        </a>
+        <div class="brand-sep" data-cms-el="el-5hm473zk"></div>
+        <a class="affil" href="https://www.aicte.gov.in/" title="Affiliated by AICTE" data-cms-el="el-ik96k6cm">
+          <img src="%5B%5Buniversity_logo%5D%5D" alt="AICTE" class="" style="color: transparent;" data-cms-el="el-khkhof78">
+          <div class="affil-lbl" data-cms-el="el-yd94jr63">Affiliated<br>by AICTE</div>
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" data-cms-el="el-clmnobvb">
+        <span data-cms-el="el-9r68g2ja"></span><span data-cms-el="el-xkxfpt2z"></span><span data-cms-el="el-i12dm89v"></span>
+      </button>
+
+      <!-- Nav list -->
+      <ul class="nav-list" id="navList" role="list" data-cms-el="el-t34e5rb6">
+
+        <!-- &#9472;&#9472; Drawer top panel (mobile only) &#9472;&#9472; -->
+        <li id="drawerTop" style="display:none; list-style:none;" data-cms-el="el-vm5t8w0z">
+          <div class="drawer-top" data-cms-el="el-0uhomni9">
+            <a class="drawer-brand" href="/home" data-cms-el="el-e21pg1cb">
+              <img src="https://placehold.co/38x38/1560e8/ffffff?text=U" alt="UGIP" data-cms-el="el-fwoyju1a">
+              <div data-cms-el="el-b97m96w9">
+                <div class="drawer-brand-name" data-cms-el="el-1xpc0y1s">UGIP Nainital</div>
+                <div class="drawer-brand-sub" data-cms-el="el-p3xkoyx2">Est. 1956 &middot; Uttarakhand</div>
+              </div>
+            </a>
+            <div class="drawer-cta-row" data-cms-el="el-mh4tc3im">
+              <a href="/admin/login" class="d-admin-btn" data-cms-el="el-gl9xhy5s"><svg class="ico">
+                  <use href="#i-shield"></use>
+                </svg> Admin Panel</a>
+               <a href="https://avb.gpnainital.com/" class="tb-link" data-cms-el="el-9o8x5rwf">
+  <svg class="ico">
+    <use href="#i-book"></use>
+  </svg> UGIP AV Book
+</a>             
+            <div class="drawer-socials" data-cms-el="el-qk97vj0e">
+              <a href="#" class="drawer-soc" title="Facebook" data-cms-el="el-8jl7942s"><svg class="ico">
+                  <use href="#i-fb"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="LinkedIn" data-cms-el="el-cwmuzpt9"><svg class="ico">
+                  <use href="#i-li"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="Twitter" data-cms-el="el-1va2lxas"><svg class="ico">
+                  <use href="#i-tw"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="YouTube" data-cms-el="el-0mp5w7e0"><svg class="ico">
+                  <use href="#i-yt"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="Instagram" data-cms-el="el-gotkjccd"><svg class="ico">
+                  <use href="#i-ig"></use>
+                </svg></a>
+              <a href="#" class="drawer-soc" title="Telegram" data-cms-el="el-ooravd7t"><svg class="ico">
+                  <use href="#i-tg"></use>
+                </svg></a>
+            </div>
+          </div>
+          <div class="drawer-quick" data-cms-el="el-l83iszfz">
+            <div class="quick-label" data-cms-el="el-sd1aun6n">Quick Access</div>
+            <div class="quick-grid" data-cms-el="el-59pj4ijm">
+              <a href="/about" class="quick-link" data-cms-el="el-kdz2gfic"><svg class="ico">
+                  <use href="#i-info"></use>
+                </svg> About</a>
+              <a href="/notices" class="quick-link" data-cms-el="el-4cyx5dod"><svg class="ico">
+                  <use href="#i-notice"></use>
+                </svg> Notices</a>
+              <a href="/events" class="quick-link" data-cms-el="el-zt5jawva"><svg class="ico">
+                  <use href="#i-calendar"></use>
+                </svg> Events</a>
+              <a href="/downloads" class="quick-link" data-cms-el="el-zhpeu4mo"><svg class="ico">
+                  <use href="#i-download"></use>
+                </svg> Downloads</a>
+              <a href="/gallery" class="quick-link" data-cms-el="el-5e1gehn0"><svg class="ico">
+                  <use href="#i-gallery"></use>
+                </svg> Gallery</a>
+              <a href="/contact" class="quick-link" data-cms-el="el-izmuk8wx"><svg class="ico">
+                  <use href="#i-mail"></use>
+                </svg> Contact</a>
+            </div>
+          </div>
+        </div></li>
+
+        <!-- Home -->
+        <li class="nav-item" data-cms-el="el-zh0gb9ob">
+          <a class="nav-link is-active" href="/home" data-cms-el="el-l2giu2d6">
+            <svg class="ico">
+              <use href="#i-home"></use>
+            </svg> Home
+          </a>
+        </li>
+
+        <!-- Institute -->
+        <li class="nav-item drop-wrap" data-cms-el="el-9s5ip6dx">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false" data-cms-el="el-wdhxpifi">
+            <svg class="ico">
+              <use href="#i-building"></use>
+            </svg> Institute
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu" data-cms-el="el-jdbmo05h">
+            <li data-cms-el="el-vqbpb6oj"><a href="/rules-regulations" data-cms-el="el-mx6uy1xo"><svg class="ico">
+                  <use href="#i-file"></use>
+                </svg> Rules &amp; Regulations</a></li>
+            <li data-cms-el="el-41vx4a71"><a href="/committees" data-cms-el="el-gqfwt6jj"><svg class="ico">
+                  <use href="#i-users"></use>
+                </svg> Committees</a></li>
+            <li data-cms-el="el-sgh8f6wm"><a href="/academicbody" data-cms-el="el-ppbcn7j4"><svg class="ico">
+                  <use href="#i-award"></use>
+                </svg> Academic Body</a></li>
+            <li data-cms-el="el-yltn8kqj"><a href="/officestaff" data-cms-el="el-5ej2cpse"><svg class="ico">
+                  <use href="#i-alumni"></use>
+                </svg> Office Staff</a></li>
+            <li data-cms-el="el-0v1g502r"><a href="/faculty" data-cms-el="el-2o6p4zpf"><svg class="ico">
+                  <use href="#i-student"></use>
+                </svg> Faculty</a></li>
+            <div class="drop-divider" data-cms-el="el-bwcw9w78"></div>
+            <li data-cms-el="el-6gu4id3d"><a href="/antiragging" data-cms-el="el-j1sevg17"><svg class="ico">
+                  <use href="#i-shield"></use>
+                </svg> Anti-Ragging</a></li>
+            <li data-cms-el="el-5c95ghu5"><a href="https://avb.gpnainital.com/brochure.html" data-cms-el="el-9wg6d30g"><svg class="ico">
+                  <use href="#i-file"></use>
+                </svg> Brochure</a></li>
+          </ul>
+        </li>
+        <!-- Departments -->
+        <li class="nav-item drop-wrap" data-cms-el="el-cej4dmnu">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false" data-cms-el="el-o6nbkvex">
+            <svg class="ico">
+              <use href="#i-dept"></use>
+            </svg> Departments
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu" data-cms-el="el-ikaip5vp">
+            <li data-cms-el="el-tdyx22ps"><a href="/elex" data-cms-el="el-dag8vks7"><svg class="ico">
+                  <use href="#i-cpu"></use>
+                </svg> Electronics Engg.</a></li>
+            <li data-cms-el="el-lr3tzyp8"><a href="/elec" data-cms-el="el-bvo3r7gc"><svg class="ico">
+                  <use href="#i-bolt"></use>
+                </svg> Electrical Engg.</a></li>
+            <li data-cms-el="el-yhea4l7i"><a href="/it" data-cms-el="el-5p8hpdz5"><svg class="ico">
+                  <use href="#i-laptop"></use>
+                </svg> Information Technology</a></li>
+            <li data-cms-el="el-drcef6vq"><a href="/mech" data-cms-el="el-gz1am6k8"><svg class="ico">
+                  <use href="#i-gear"></use>
+                </svg> Mechanical Engg.</a></li>
+            <li data-cms-el="el-q1ti40b3"><a href="/civil" data-cms-el="el-bqsje7uk"><svg class="ico">
+                  <use href="#i-building"></use>
+                </svg> Civil Engg.</a></li>
+            <li data-cms-el="el-as7tt352"><a href="/pharma" data-cms-el="el-k3jw4ml9"><svg class="ico">
+                  <use href="#i-pill"></use>
+                </svg> Pharmacy</a></li>
+          </ul>
+        </li>
+
+        <!-- Campus -->
+        <li class="nav-item drop-wrap" data-cms-el="el-pyvt2930">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false" data-cms-el="el-7v6hxlcg">
+            <svg class="ico">
+              <use href="#i-campus"></use>
+            </svg> Campus
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu" data-cms-el="el-lhffws5u">
+            <li data-cms-el="el-i5znhbae"><a href="/labs" data-cms-el="el-fxe9n6op"><svg class="ico">
+                  <use href="#i-flask"></use>
+                </svg> Laboratories</a></li>
+            <li data-cms-el="el-eqlloasq"><a href="/library" data-cms-el="el-e7uy1x2a"><svg class="ico">
+                  <use href="#i-book"></use>
+                </svg> Library</a></li>
+            <li data-cms-el="el-y7vhmhr4"><a href="/workshops" data-cms-el="el-iblmy4nr"><svg class="ico">
+                  <use href="#i-tools"></use>
+                </svg> Workshops</a></li>
+            <li data-cms-el="el-t6wtp3hh"><a href="/hostel" data-cms-el="el-t8r2jakf"><svg class="ico">
+                  <use href="#i-hostel"></use>
+                </svg> Hostel</a></li>
+            <div class="drop-divider" data-cms-el="el-uf1v1s1u"></div>
+            <li data-cms-el="el-fkrdd1q9"><a href="/nss" data-cms-el="el-siw4voa7"><svg class="ico">
+                  <use href="#i-star"></use>
+                </svg> NSS</a></li>
+            <li data-cms-el="el-vaym7pmj"><a href="/ncc" data-cms-el="el-oa7p6kxl"><svg class="ico">
+                  <use href="#i-shield"></use>
+                </svg> NCC</a></li>
+             </ul>
+        </li>
+        <!-- Student -->
+        <li class="nav-item drop-wrap" data-cms-el="el-47ljhea9">
+          <a class="nav-link has-drop" href="#" aria-haspopup="true" aria-expanded="false" data-cms-el="el-uslfjac4">
+            <svg class="ico">
+              <use href="#i-student"></use>
+            </svg> Student
+            <svg class="ico caret">
+              <use href="#i-chevdown"></use>
+            </svg>
+          </a>
+          <ul class="dropdown" role="menu" data-cms-el="el-f1xzzmiv">
+            <li data-cms-el="el-oa14bfcf"><a href="/admission" data-cms-el="el-khkedukf"><svg class="ico">
+                  <use href="#i-apply"></use>
+                </svg> Admission</a></li>
+            <li data-cms-el="el-fjoyu4ej"><a href="https://ubter.in" data-cms-el="el-imumbnz9"><svg class="ico">
+                  <use href="#i-apply"></use>
+                </svg> Apply Now</a></li>
+            <li data-cms-el="el-6u00xig0"><a href="/scholarships" data-cms-el="el-odzqqwyw"><svg class="ico">
+                  <use href="#i-cash"></use>
+                </svg> Scholarships</a></li>
+            <li data-cms-el="el-bh1pqsdx"><a href="/projects" data-cms-el="el-rqno1yzm"><svg class="ico">
+                  <use href="#i-clip"></use>
+                </svg> Projects</a></li>
+            <li data-cms-el="el-5e5y75lm"><a href="/study-materials" data-cms-el="el-9qlw9kpk"><svg class="ico">
+                  <use href="#i-journal"></use>
+                </svg> Study Materials</a></li>
+            <div class="drop-divider" data-cms-el="el-um1gfkxk"></div>
+            <li data-cms-el="el-xnsekocp"><a href="/studentarea" data-cms-el="el-4u89v8ut"><svg class="ico">
+                  <use href="#i-users"></use>
+                </svg> Student Area</a></li>
+                <li data-cms-el="el-d7vegbd8">
+  <a href="https://attendance.gpnainital.com/" data-cms-el="el-gkyxk5hv">
+    <svg class="ico">
+      <use href="#i-login"></use>
+    </svg> Attendance Login
+  </a>
+</li>
+            <li data-cms-el="el-if539ezv"><a href="https://ubterex.in/studentlogin" data-cms-el="el-lit1n3dd"><svg class="ico">
+                  <use href="#i-chart"></use>
+                </svg> Results</a></li>
+            <li data-cms-el="el-8u69b4y0"><a href="/toppers" data-cms-el="el-f3w1rjqt"><svg class="ico">
+                  <use href="#i-star"></use>
+                </svg> Toppers</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item" data-cms-el="el-urgnqq32">
+          <a class="nav-link" href="/placements" data-cms-el="el-2j8c2rd6">
+            <svg class="ico">
+              <use href="#i-brief"></use>
+            </svg> Placements
+          </a>
+        </li>
+        <li class="nav-item" data-cms-el="el-ul8ku5mf">
+          <a class="nav-link" href="/lifeatugip" data-cms-el="el-ozizuiqn">
+            <svg class="ico">
+              <use href="#i-life"></use>
+            </svg> Life at UGIP
+          </a>
+        </li>
+        <li class="nav-item" data-cms-el="el-razqzlxr">
+          <a class="nav-link" href="https://alumni.gpnainital.com" data-cms-el="el-mlwcziww">
+            <svg class="ico">
+              <use href="#i-alumni"></use>
+            </svg> Alumni
+          </a>
+        </li>
+
+        <!-- Mobile Apply CTA -->
+        <li id="mApplyItem" style="display:none; list-style:none;" data-cms-el="el-oym1wsuo">
+          <div class="m-apply-wrap" data-cms-el="el-1eu4u8xa">
+            <a href="https://ubterjeep.co.in/" class="m-apply-btn" data-cms-el="el-2tycod1n">
+              <svg class="ico">
+                <use href="#i-apply"></use>
+              </svg> Apply Now &mdash; 2026-27
+            </a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Drawer backdrop -->
+<div class="backdrop" id="backdrop" data-cms-el="el-mevphyw6"></div>
+
+<!-- &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; DEMO HERO &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
+<section class="hero" data-cms-el="el-acz14y1k">
+  <div class="wrap hero-inner" data-cms-el="el-me882vbr">
+    <div class="hero-badge" style="margin-bottom:20px;" data-cms-el="el-4qyypcv1">
+      <svg class="ico" style="width:14px;height:14px;" data-cms-el="svg-c8nmtd7">
+        <use href="#i-award" data-cms-el="use-m1q6luu"></use>
+      </svg>
+      Govt. of Uttarakhand &mdash; AICTE Approved
+    </div>
+    <h1 data-cms-el="el-jxj2vhtp">Uttarakhand Government<br>Institute of Polytechnic<br>Nainital</h1>
+    <p data-cms-el="el-bat17uln">Shaping skilled engineers and pharmacists since 1956 &mdash; Nainital, Uttarakhand</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;" data-cms-el="el-b9usv46y">
+
+    </div>
+  </div>
+</section>
+<main data-cms-el="el-t5rh8cbc">
+    <!-- Filters -->
+    <div class="filters-section mb-5" id="filters" data-cms-el="el-8p4ryrzt">
+        <div class="row g-3" data-cms-el="el-uh4nmiis">
+            <div class="col-md-6 col-lg-3" data-cms-el="el-4bob92dw">
+                <div class="filter-group" data-cms-el="el-7haqoe91">
+                    <label class="filter-label" data-cms-el="el-rc7lo5mt"><i class="bi bi-filter-circle me-1"></i> Status</label>
+                    <select id="statusFilter" class="form-select" data-cms-el="select-465wohf">
+                        <option value="all" data-cms-el="option-dtvvy35">All Status</option>
+                        <option value="upcoming" data-cms-el="option-g9o0sog">Upcoming</option>
+                        <option value="ongoing" data-cms-el="option-nt3uhl8">Ongoing</option>
+                        <option value="completed" data-cms-el="option-dj8j8p2">Completed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-cms-el="el-kyyfxod7">
+                <div class="filter-group" data-cms-el="el-tv7xhcge">
+                    <label class="filter-label" data-cms-el="el-9m1omv2b"><i class="bi bi-tag me-1"></i> Type</label>
+                    <select id="tagFilter" class="form-select" data-cms-el="select-jj0fnao">
+                        <option value="all" data-cms-el="option-le1xx4o">All Types</option>
+                        <option value="Sports" data-cms-el="option-iucb1ly">Sports</option>
+                        <option value="Academic" data-cms-el="option-mex5kaj">Academic</option>
+                        <option value="Cultural" data-cms-el="option-ujd6831">Cultural</option>
+                        <option value="Workshop" data-cms-el="option-kdu9roy">Workshop</option>
+                        <option value="Seminar" data-cms-el="option-pucfifq">Seminar</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-cms-el="el-av2hgpdl">
+                <div class="filter-group" data-cms-el="el-9pfv1fpr">
+                    <label class="filter-label" data-cms-el="el-qvt78cq3"><i class="bi bi-sort-down me-1"></i> Sort By</label>
+                    <select id="sortFilter" class="form-select" data-cms-el="select-bg2bcrn">
+                        <option value="date-desc" data-cms-el="option-n2m0c5y">Newest First</option>
+                        <option value="date-asc" data-cms-el="option-qbvagiu">Oldest First</option>
+                        <option value="title-asc" data-cms-el="option-65s29j4">Title (A-Z)</option>
+                        <option value="featured" data-cms-el="option-1bxyejo">Featured First</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-cms-el="el-lksdxevz">
+                <div class="filter-group" data-cms-el="el-ae8oiyg8">
+                    <label class="filter-label" data-cms-el="el-vly9fsak"><i class="bi bi-search me-1"></i> Search</label>
+                    <input type="text" id="searchFilter" class="form-control" placeholder="Search events..." data-cms-el="input-jnrvnr3">
+                </div>
+            </div>
+        </div>
+        <div class="mt-3 d-flex justify-content-between align-items-center" data-cms-el="el-8wauifbc">
+            <small class="text-muted" data-cms-el="small-892t3qd">
+                <i class="bi bi-info-circle me-1" data-cms-el="i-29kngzm"></i>
+                Showing <span id="showingCount" data-cms-el="el-d0xdckc7"></span> events
+            </small>
+            <button class="btn btn-outline-primary btn-sm" id="resetFilters" data-cms-el="el-96krfw7j">
+                <i class="bi bi-arrow-clockwise me-1"></i> Reset
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="text-center py-5" style="display: none;" data-cms-el="el-qtxn26mc">
+        <div class="spinner-border text-primary" role="status" data-cms-el="el-sivm98c2"></div>
+        <p class="mt-3 text-muted" data-cms-el="el-9hing7zf">Loading events...</p>
+    </div>
+
+    <!-- Events Container -->
+    <div class="row g-4" id="eventsContainer" data-cms-el="el-tt16puqq">
+        
+            
+            
+            <div class="col-md-6 col-lg-4 event-item" data-status="" data-tag="" data-title="" data-cms-el="el-beqtjpeo">
+                <div class="event-card h-100 shadow-sm rounded hover-animate" data-id="" data-cms-el="el-htx1azea">
+                    <div class="card-img-container position-relative" data-cms-el="el-2dm15uz8">
+                        <img src="assets/images/event-placeholder.jpg" class="card-img-top" alt="" style="height: 200px; object-fit: cover;" onerror="this.src='assets/images/event-placeholder.jpg'" data-cms-el="el-0hlg0aif">
+                        
+                            <span class="position-absolute top-0 end-0 m-2 badge bg-warning" data-cms-el="el-t9ejm784">Featured</span>
+                        
+                    </div>
+                    
+                    <div class="card-body" data-cms-el="el-pbwdxyr3">
+                        <div class="d-flex justify-content-between align-items-center mb-2" data-cms-el="el-ym0mq3ma">
+                            <span class="badge" data-cms-el="el-9zjxy5vp"></span>
+                            <span class="badge bg-light text-dark" data-cms-el="el-u0rqnaif"></span>
+                        </div>
+                        
+                        <h5 class="card-title fw-bold mb-2" data-cms-el="el-aug82um2"></h5>
+                        
+                        <p class="card-text text-muted small" data-cms-el="el-y8wngzvk">
+                            
+                        </p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3" data-cms-el="el-qos92vl9">
+                            <small data-cms-el="small-w218wcu"><i class="bi bi-calendar" data-cms-el="i-h2tn14w"></i> </small>
+                            <small data-cms-el="small-blzvjqg"><i class="bi bi-geo-alt" data-cms-el="i-wrl6ney"></i> </small>
+                        </div>
+                        
+                        
+                            <div class="document-icon mt-2 text-end" title="View documents" data-cms-el="el-8ioccxx6">
+                                <i class="bi bi-file-earmark-text" data-cms-el="i-d9vh6fr"></i>
+                                <span class="document-count badge bg-primary" data-cms-el="el-dt7lswr4"></span>
+                            </div>
+                        
+                    </div>
+                    
+                    <div class="card-footer bg-transparent" data-cms-el="el-3d2srod7">
+                        <button class="btn btn-outline-primary w-100 view-event" data-id="" data-cms-el="el-8qznb71c">
+                            <i class="bi bi-eye me-1"></i> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        
+            <div class="col-12 text-center py-5" data-cms-el="el-qst5v0l0">
+                <i class="bi bi-calendar-x display-1 text-muted" data-cms-el="i-3z54947"></i>
+                <h3 class="mt-3" data-cms-el="el-8zvpz8no">No events found</h3>
+                <p class="text-muted" data-cms-el="el-yz6m3b1b">There are no upcoming events at the moment. Please check back later.</p>
+                <a href="index.php" class="btn btn-primary mt-3" data-cms-el="el-s4wgz3il">
+                    <i class="bi bi-house me-2"></i> Back to Home
+                </a>
+            </div>
+        
+    </div>
+
+    <!-- No Results -->
+    <div id="noResults" class="text-center py-5" style="display: none;" data-cms-el="el-6fxwll8h">
+        <i class="bi bi-calendar-x display-1 text-muted" data-cms-el="i-tps55r4"></i>
+        <h3 class="mt-3" data-cms-el="el-0oh4cos3">No events found</h3>
+        <p class="text-muted" data-cms-el="el-k6bncfla">Try adjusting your filter criteria</p>
+        <button class="btn btn-primary" onclick="resetAllFilters()" data-cms-el="el-608d5buk">
+            <i class="bi bi-arrow-clockwise me-2"></i> Reset Filters
+        </button>
+    </div>
+
+    <!-- Event Modal -->
+    
+</main>
+<!-- &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; FOOTER &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
+<footer data-cms-el="el-d2ox9tut">
+  <div class="wrap" data-cms-el="el-k56mup5z">
+    <div class="footer-grid" data-cms-el="el-a5sh8xmi">
+
+      <!-- Brand & About -->
+      <div data-cms-el="el-nbl7d6v7">
+        <div class="f-logo" data-cms-el="el-47d23nct">
+          <img src="https://placehold.co/44x44/1560e8/ffffff?text=U" alt="UGIP" data-cms-el="el-3jbv8ygq">
+          <div data-cms-el="el-265lfsk0">
+            <div class="f-logo-name" data-cms-el="el-j9jj1xtg">UGIP Nainital</div>
+            <div class="f-logo-sub" data-cms-el="el-aj8h7a4z">Est. 1956 &middot; AICTE Approved</div>
+          </div>
+        </div>
+        <p class="f-about" data-cms-el="el-3hjx6hp0">One of the leading Polytechnic Colleges of Uttarakhand, committed to producing industry-ready engineers and pharmacists through quality technical education and holistic development.</p>
+        <div class="f-socials" data-cms-el="el-vkfy54l8">
+          <a href="#" class="f-soc" title="Facebook" data-cms-el="el-ikz20evq"><svg class="ico"><use href="#i-fb"></use></svg></a>
+          <a href="#" class="f-soc" title="LinkedIn" data-cms-el="el-6tdw723r"><svg class="ico"><use href="#i-li"></use></svg></a>
+          <a href="#" class="f-soc" title="Twitter" data-cms-el="el-7jcm3wc3"><svg class="ico"><use href="#i-tw"></use></svg></a>
+          <a href="#" class="f-soc" title="YouTube" data-cms-el="el-gq1nj1r8"><svg class="ico"><use href="#i-yt"></use></svg></a>
+          <a href="#" class="f-soc" title="Instagram" data-cms-el="el-o3u4vdq7"><svg class="ico"><use href="#i-ig"></use></svg></a>
+          <a href="#" class="f-soc" title="Telegram" data-cms-el="el-mwia3nij"><svg class="ico"><use href="#i-tg"></use></svg></a>
+        </div>
+      </div>
+
+      <!-- Contact + Map -->
+      <div data-cms-el="el-m5yyj8na">
+        <h4 data-cms-el="el-rqvsnhza">Get in Touch</h4>
+        <ul class="f-contact" data-cms-el="el-b7h9uha9">
+          <li class="f-ci" data-cms-el="el-uxl6tvly">
+            <div class="f-ci-icon" data-cms-el="el-npvpwdeb"><svg class="ico"><use href="#i-loc"></use></svg></div>
+            <div class="f-ci-body" data-cms-el="el-t79vvgkb">
+              <span class="f-ci-label" data-cms-el="el-eg2pux7l">Address</span>
+              Sherwani, Nainital, Naina Range<br>Uttarakhand &mdash; 263001
+            </div>
+          </li>
+          <li class="f-ci" data-cms-el="el-j1pci2h3">
+            <div class="f-ci-icon" data-cms-el="el-u3dgbyoo"><svg class="ico"><use href="#i-mail"></use></svg></div>
+            <div class="f-ci-body" data-cms-el="el-nen06v73">
+              <span class="f-ci-label" data-cms-el="el-3oke2jrj">Email</span>
+              <a href="mailto:info@gpnainital.ac.in" data-cms-el="el-xt39658j">info@gpnainital.ac.in</a>
+            </div>
+          </li>
+          <li class="f-ci" data-cms-el="el-qmx83rlv">
+            <div class="f-ci-icon" data-cms-el="el-59gvgyaa"><svg class="ico"><use href="#i-phone"></use></svg></div>
+            <div class="f-ci-body" data-cms-el="el-3o6t6wo3">
+              <span class="f-ci-label" data-cms-el="el-tdd9dr1h">Phone</span>
+              <a href="tel:+919411158375" data-cms-el="el-f3r0uthn">+91-09411158375</a>
+            </div>
+          </li>
+        </ul>
+        <div class="hours-badge" data-cms-el="el-jov46mji">
+          <svg class="ico" style="width:13px;height:13px;" data-cms-el="svg-gp0j6u9"><use href="#i-clock" data-cms-el="use-m2pgfrg"></use></svg>
+          Mon &ndash; Sat &nbsp;&middot;&nbsp; 9:00 AM &ndash; 5:00 PM
+        </div>
+        <div class="f-map" style="margin-top:16px;" data-cms-el="el-7nifiot0">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3433.127166016087!2d79.4389184!3d29.3925477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a0a1b864c36a39:0xdb4310f3774ee640!2sGovernment%20Polytechnic%20Nainital!5e0!3m2!1sen!2sin" width="100%" height="160" style="border:0;" allowfullscreen="" loading="lazy" title="UGIP Map" data-cms-el="el-v2sq2gdp"></iframe>
+        </div>
+      </div>
+
+    <!-- Important Links -->
+<div data-cms-el="el-pzter2t4">
+  <h4 data-cms-el="el-wpure5hi">Important Links</h4>
+  <ul class="f-links" data-cms-el="el-74aou2qq">
+    <li data-cms-el="el-10vjnhh0"><a href="https://ubterex.in/" target="_blank" data-cms-el="el-ry9mi0s2"><svg class="ico"><use href="#i-ext"></use></svg> UBTER, Roorkee</a></li>
+    <li data-cms-el="el-7rajroto"><a href="https://www.aicte-india.org/" target="_blank" data-cms-el="el-18dnzn1k"><svg class="ico"><use href="#i-ext"></use></svg> AICTE</a></li>
+    <li data-cms-el="el-7xdl2qj4"><a href="https://www.aicte-india.org/prmportal_enu/start.swe" target="_blank" data-cms-el="el-w2v8ckip"><svg class="ico"><use href="#i-ext"></use></svg> AICTE Web Portal</a></li>
+    <li data-cms-el="el-ztl7nx1r"><a href="https://scholarships.gov.in/" target="_blank" data-cms-el="el-bshdf85d"><svg class="ico"><use href="#i-ext"></use></svg> NSP Portal</a></li>
+    <li data-cms-el="el-oxwdnn65"><a href="https://ekosh.uk.gov.in/" target="_blank" data-cms-el="el-v2sav01a"><svg class="ico"><use href="#i-ext"></use></svg> Core Treasury Uttarakhand</a></li>
+    <li data-cms-el="el-vvj3xm7v"><a href="https://www.pci.nic.in/" target="_blank" data-cms-el="el-bkcdmbg0"><svg class="ico"><use href="#i-ext"></use></svg> PCI</a></li>
+    <li data-cms-el="el-csxe2lqh"><a href="https://www.governmentjobs.com/" target="_blank" data-cms-el="el-ip78c0ns"><svg class="ico"><use href="#i-ext"></use></svg> Formats-Staff</a></li>
+    <li data-cms-el="el-72oanw3o"><a href="https://www.boatnr.org/" target="_blank" data-cms-el="el-zews7yme"><svg class="ico"><use href="#i-ext"></use></svg> Apprenticeship</a></li>
+    <li data-cms-el="el-lomlvn3f"><a href="https://ukdte.in/" target="_blank" data-cms-el="el-8ogjgf6s"><svg class="ico"><use href="#i-ext"></use></svg> UKDTE</a></li>
+    <li data-cms-el="el-b9eq63jz"><a href="https://uktenders.gov.in/" target="_blank" data-cms-el="el-yqipxy0c"><svg class="ico"><use href="#i-ext"></use></svg> Tender</a></li>
+  </ul>
+</div>
+
+<!-- Quick Links -->
+<div data-cms-el="el-sq2gka7p">
+  <h4 data-cms-el="el-scpluck3">Quick Links</h4>
+  <ul class="f-links" id="footerQuickLinks" data-cms-el="el-bm0swmol">
+    <li data-cms-el="el-c9fj0q24"><a href="/home" data-cms-el="el-adzvxoz1"><svg class="ico"><use href="#i-home"></use></svg> Home</a></li>
+    <li data-cms-el="el-c68i7sti"><a href="/about" data-cms-el="el-z065m913"><svg class="ico"><use href="#i-info"></use></svg> About Us</a></li>
+    <li data-cms-el="el-zun5pcd5"><a href="/admission" data-cms-el="el-f7pgx41g"><svg class="ico"><use href="#i-apply"></use></svg> Admissions</a></li>
+    <li data-cms-el="el-6wqy4ptt"><a href="/placements" data-cms-el="el-v8lx2rjl"><svg class="ico"><use href="#i-brief"></use></svg> Placements</a></li>
+    <li data-cms-el="el-ioa887c1"><a href="/contact" data-cms-el="el-bz02guxa"><svg class="ico"><use href="#i-mail"></use></svg> Contact Us</a></li>
+  </ul>
+</div>
+
+<!-- Resources -->
+<div data-cms-el="el-k6uczvm5">
+  <h4 data-cms-el="el-8roetzbo">Resources</h4>
+  <ul class="f-links" data-cms-el="el-x5iq22r2">
+    <li data-cms-el="el-xc92zql2"><a href="/study-materials" data-cms-el="el-sdvijqs8"><svg class="ico"><use href="#i-journal"></use></svg> Study Materials</a></li>
+    <li data-cms-el="el-imdhv1j2"><a href="/labs" data-cms-el="el-6qqn4czl"><svg class="ico"><use href="#i-flask"></use></svg> Laboratories</a></li>
+    <li data-cms-el="el-uevy3cly"><a href="/library" data-cms-el="el-rc1lmf8h"><svg class="ico"><use href="#i-book"></use></svg> Library</a></li>
+    <li data-cms-el="el-8d6h6ko1"><a href="/workshops" data-cms-el="el-lppwqho8"><svg class="ico"><use href="#i-tools"></use></svg> Workshops</a></li>
+    <li data-cms-el="el-ctfom1bq"><a href="/notices" data-cms-el="el-psryy2ae"><svg class="ico"><use href="#i-bell"></use></svg> Notices</a></li>
+    <li data-cms-el="el-ur8edjri"><a href="/events" data-cms-el="el-fvm33b7p"><svg class="ico"><use href="#i-calendar"></use></svg> Events</a></li>
+  </ul>
+</div>
+
+    </div><!-- /footer-grid -->
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom" data-cms-el="el-hnybk49r">
+      <p data-cms-el="el-f1lejd5o">&copy; 2026 Uttarakhand Government Institute of Polytechnic, Nainital. All rights reserved.</p>
+      <p data-cms-el="el-wlge1hj0">Designed &amp; developed by <strong>UGIP IT Department</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="btt" aria-label="Back to top" data-cms-el="el-0u99qf2x">
+  <svg class="ico"><use href="#i-arrup"></use></svg>
+</button>
+    <script src="/assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="/pages/events/script.js"></script>
+    <script src="/assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="/pages/events/script.js"></script>
+<div class="modal fade" id="eventModal" tabindex="-1" data-cms-el="el-2fymgexc">
+        <div class="modal-dialog modal-lg modal-dialog-centered" data-cms-el="el-ew8pc95z">
+            <div class="modal-content" data-cms-el="el-sgiocf53">
+                <div class="modal-header" data-cms-el="el-fjn7nu2w">
+                    <h5 class="modal-title fw-bold" id="modalTitle" data-cms-el="el-8fhgqvht"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" data-cms-el="el-z0jrjfwl"></button>
+                </div>
+                <div class="modal-body" data-cms-el="el-godofnqr">
+                    <div class="row" data-cms-el="el-6ayb7e31">
+                        <div class="col-md-6" data-cms-el="el-kv1o59tn">
+                            <div class="modal-image-container mb-3" data-cms-el="el-3d1vdrpt">
+                                <img id="modalMainImage" class="img-fluid rounded" src="" alt="Event Image" data-cms-el="el-gcb0qb19">
+                            </div>
+                            <div class="modal-meta mb-3" data-cms-el="el-crb9sahl">
+                                <span class="badge bg-primary me-2" id="modalStatus" data-cms-el="el-dd3qynp4"></span>
+                                <span class="badge bg-success me-2" id="modalTag" data-cms-el="el-vh1akpxd"></span>
+                                <span class="badge bg-secondary" id="modalDate" data-cms-el="el-5ns7w8v6"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6" data-cms-el="el-y41fsl0p">
+                            <div class="mb-4" data-cms-el="el-aa64zk80">
+                                <h6 class="fw-bold" data-cms-el="el-mvct5nle">Description</h6>
+                                <p id="modalDescription" class="text-muted" data-cms-el="el-9uygtznq"></p>
+                            </div>
+                            <div class="details-grid mb-4" data-cms-el="el-ykeheww8">
+                                <div class="row g-2" data-cms-el="el-6mp67p2g">
+                                    <div class="col-6" data-cms-el="el-gv6wsrkk">
+                                        <small class="text-muted d-block" data-cms-el="small-lt37d56">Time</small>
+                                        <strong id="modalTime" data-cms-el="strong-c6c4ezf"></strong>
+                                    </div>
+                                    <div class="col-6" data-cms-el="el-5kmo2v6u">
+                                        <small class="text-muted d-block" data-cms-el="small-b3bra13">Venue</small>
+                                        <strong id="modalVenue" data-cms-el="strong-zfv3d4v"></strong>
+                                    </div>
+                                    <div class="col-6" data-cms-el="el-bx3xv22h">
+                                        <small class="text-muted d-block" data-cms-el="small-hqel0n2">Organizer</small>
+                                        <strong id="modalOrganizer" data-cms-el="strong-j386xt3"></strong>
+                                    </div>
+                                    <div class="col-6" data-cms-el="el-zx2juiru">
+                                        <small class="text-muted d-block" data-cms-el="small-819drbt">Entry Fee</small>
+                                        <strong id="modalFee" data-cms-el="strong-r8431oo"></strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="documents-section" id="documentsSection" data-cms-el="el-ik05vgez">
+                                <h6 class="fw-bold mb-3" data-cms-el="el-4grvxizt"><i class="bi bi-files me-2" data-cms-el="i-xmz651a"></i> Event Documents</h6>
+                                <div id="modalDocuments" data-cms-el="el-x8roc6ha"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" data-cms-el="el-4crj7p5i">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-cms-el="el-gj6axlwi">Close</button>
+                    <button type="button" class="btn btn-primary" id="modalActionBtn" data-cms-el="el-xvx8ox59">Register Now</button>
+                </div>
+            </div>
+        </div>
+    </div></body>
+</html>

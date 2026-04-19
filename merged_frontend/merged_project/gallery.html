@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UGIP Nainital – Photo Gallery">
+  <title>Gallery – UGIP Nainital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  
+  <style>
+    :root{
+      --primary:#3b5a8a;--primary-2:#324e7a;--primary-d:#243659;
+      --primary-l:#e8eef6;--primary-xl:#f3f6fb;
+      --gold:#c0714f;--gold-d:#a85e3f;--gold-l:#fdf0eb;
+      --success:#2e7d52;--warning:#b45309;--error:#c0392b;--info:#2563a8;
+      --text:#1a2333;--text-s:#3d4e66;--text-m:#7a8ca3;--text-inv:#ffffff;
+      --sur:#ffffff;--sur-2:#f7f9fc;--sur-3:#edf1f7;
+      --bdr:#d0daeb;--bdr-s:#e8eef6;
+      --r-xs:3px;--r-sm:7px;--r-md:11px;--r-lg:16px;--r-xl:24px;
+      --sh-xs:0 1px 3px rgba(0,0,0,.06);--sh-sm:0 2px 8px rgba(0,0,0,.08);
+      --sh-md:0 6px 24px rgba(0,0,0,.10);--sh-lg:0 16px 48px rgba(0,0,0,.13);
+      --sh-b:0 8px 24px rgba(59,90,138,.28);
+      --t:.2s;--ease:cubic-bezier(.4,0,.2,1);
+      --max-w:1440px;--nav-h:64px;--topbar-h:44px;--header-h:108px;
+    }
+    .api-loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px 20px;color:var(--text-m);}
+    .api-loading .spin{width:28px;height:28px;border:3px solid var(--bdr);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .api-error{text-align:center;padding:60px 20px;}
+    .api-error i{font-size:2.5rem;color:var(--error);display:block;margin-bottom:12px;}
+    /* Fallback placeholder for images without URL */
+    .masonry-placeholder{width:100%;min-height:180px;background:linear-gradient(135deg,var(--primary-d),var(--primary));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:8px;}
+    .masonry-placeholder i{font-size:2rem;opacity:.6;}
+    .masonry-placeholder span{font-size:.78rem;opacity:.7;}
+    .gallery-count-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+    .gallery-count-bar span{font-size:.9rem;color:var(--text-m);}
+    .gallery-count-bar strong{color:var(--primary);}
+  </style>
+</head>
+<body>
+<div id="ugip-header"></div>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <a href="index.html" class="hero-breadcrumb"><i class="bi bi-house-fill"></i> Home &nbsp;/&nbsp; Gallery</a>
+      <h1>📸 UGIP Gallery</h1>
+      <p>Explore our campus, academic facilities, workshops, events, and student life through our photo gallery.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num" id="totalPhotos">—</div><div class="hero-stat-lbl">Photos</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="totalCats">—</div><div class="hero-stat-lbl">Categories</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">Est. 1956</div><div class="hero-stat-lbl">Legacy</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="filter-wrap">
+        <div class="filter-inner" id="filterBar"></div>
+      </div>
+      <div class="gallery-count-bar">
+        <span>Showing <strong id="galCount">0</strong> photos</span>
+        <button class="btn-load-more" id="loadMoreBtn" style="display:none;padding:8px 20px;font-size:.82rem;">
+          <i class="bi bi-plus-circle"></i> Load More
+        </button>
+      </div>
+      <div id="loadingGallery" class="api-loading"><div class="spin"></div> Loading gallery…</div>
+      <div class="masonry-grid" id="masonryGrid" style="display:none;"></div>
+      <div id="errorGallery" class="api-error" style="display:none;">
+        <i class="bi bi-exclamation-circle"></i><p>Unable to load gallery. Please try again later.</p>
+      </div>
+      <div class="no-results" id="noResults">
+        <div class="no-results-icon">🔍</div>
+        <h3>No photos found</h3>
+        <p>Try selecting a different category.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <div class="lb-img-wrap"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-info">
+      <div class="lb-cat-pill" id="lbCat"></div>
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-desc">UGIP Nainital — Est. 1956 · AICTE Approved</div>
+      <a id="lbDownload" class="lb-save-btn" download>📥 Download</a>
+      <div class="lb-nav">
+        <button class="lb-nav-btn" id="lbPrev">← Prev</button>
+        <button class="lb-nav-btn" id="lbNext">Next →</button>
+      </div>
+      <div class="lb-keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Navigate · <kbd>Esc</kbd> Close</div>
+    </div>
+  </div>
+</div>
+
+<div id="ugip-footer"></div>
+<script src="js/includes.js"></script>
+<script>
+(function(){
+  'use strict';
+  const API_KEY = 'YOUR_API_KEY';
+  // If no API key, load local images immediately
+  if(API_KEY === 'YOUR_API_KEY'){
+    loading.style.display='none';
+    // loadLocalGallery() will be called after it's defined
+  }
+  const TABLE   = 'gallery';
+  const BATCH   = 24;
+  let allItems   = [];
+  let filtered   = [];
+  let visible    = BATCH;
+  let currentCat = 'all';
+  let lightboxIdx = 0;
+
+  const grid       = document.getElementById('masonryGrid');
+  const loading    = document.getElementById('loadingGallery');
+  const errorBox   = document.getElementById('errorGallery');
+  const noResults  = document.getElementById('noResults');
+  const filterBar  = document.getElementById('filterBar');
+  const galCount   = document.getElementById('galCount');
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  const lightbox   = document.getElementById('lightbox');
+  const lbImg      = document.getElementById('lbImg');
+  const lbTitle    = document.getElementById('lbTitle');
+  const lbCat      = document.getElementById('lbCat');
+  const lbDownload = document.getElementById('lbDownload');
+
+
+  /* ── Local image fallback (used when API not configured or fails) ── */
+  const ITEMS = [
+    // CAMPUS
+    { src:'images/frontclg.JPG',    thumb:'images/frontclg.JPG',    title:'Front View – Main Building',   cat:'campus',    tall:false },
+    { src:'images/clgimg.JPG',      thumb:'images/clgimg.JPG',      title:'UGIP Campus',                   cat:'campus',    tall:true  },
+    { src:'images/back clg.JPG',    thumb:'images/back clg.JPG',    title:'Campus – Back View',            cat:'campus',    tall:false },
+    { src:'images/back clg1.JPG',   thumb:'images/back clg1.JPG',   title:'Campus Rear Side',              cat:'campus',    tall:true  },
+    { src:'images/clg pic.jpg',     thumb:'images/clg pic.jpg',     title:'Campus View',                   cat:'campus',    tall:false },
+    { src:'images/clg pic 2.jpg',   thumb:'images/clg pic 2.jpg',   title:'College Premises',              cat:'campus',    tall:false },
+    { src:'images/clg pic 3.jpg',   thumb:'images/clg pic 3.jpg',   title:'UGIP Grounds',                  cat:'campus',    tall:true  },
+    { src:'images/gpn.JPG',         thumb:'images/gpn.JPG',         title:'GPN Block',                     cat:'campus',    tall:false },
+    { src:'images/glh 1.jpg',       thumb:'images/glh 1.jpg',       title:'Lecture Hall',                  cat:'campus',    tall:false },
+    { src:'images/glh 2.jpg',       thumb:'images/glh 2.jpg',       title:'Lecture Hall – Interior',       cat:'campus',    tall:true  },
+    { src:'images/library1.JPG',    thumb:'images/library1.JPG',    title:'Central Library',               cat:'campus',    tall:false },
+    { src:'images/lcollection1.jpg',thumb:'images/lcollection1.jpg',title:'Library Collection',            cat:'campus',    tall:true  },
+    { src:'images/digital library.JPG',thumb:'images/digital library.JPG',title:'Digital Library',       cat:'campus',    tall:false },
+    { src:'images/HOSTEL.jpg',      thumb:'images/HOSTEL.jpg',      title:'Hostel Block',                  cat:'campus',    tall:false },
+    { src:'images/boyhostel.jpg',   thumb:'images/boyhostel.jpg',   title:'Boys Hostel',                   cat:'campus',    tall:true  },
+    { src:'images/girlshostel.jpg', thumb:'images/girlshostel.jpg', title:'Girls Hostel',                  cat:'campus',    tall:false },
+    { src:'images/mess.jpg',        thumb:'images/mess.jpg',        title:'Hostel Mess',                   cat:'campus',    tall:false },
+    { src:'images/IMG_0707.JPG',    thumb:'images/IMG_0707.JPG',    title:'Campus Life',                   cat:'campus',    tall:true  },
+    // ACADEMICS
+    { src:'images/it lab 1.jpg',    thumb:'images/it lab 1.jpg',    title:'IT Laboratory 1',               cat:'academics', tall:false },
+    { src:'images/it lab 3.jpg',    thumb:'images/it lab 3.jpg',    title:'IT Laboratory 2',               cat:'academics', tall:true  },
+    { src:'images/it lab 5.jpg',    thumb:'images/it lab 5.jpg',    title:'IT Laboratory 3',               cat:'academics', tall:false },
+    { src:'images/it lab 7.jpg',    thumb:'images/it lab 7.jpg',    title:'IT Laboratory 4',               cat:'academics', tall:false },
+    { src:'images/it lab 9.jpg',    thumb:'images/it lab 9.jpg',    title:'IT Laboratory 5',               cat:'academics', tall:true  },
+    { src:'images/it lab 13.jpg',   thumb:'images/it lab 13.jpg',   title:'IT Laboratory 6',               cat:'academics', tall:false },
+    { src:'images/pgdca lab 1.jpg', thumb:'images/pgdca lab 1.jpg', title:'PGDCA Lab',                     cat:'academics', tall:false },
+    { src:'images/electroniclab.jpg',thumb:'images/electroniclab.jpg',title:'Electronics Lab',             cat:'academics', tall:true  },
+    { src:'images/electrical 5.jpg',thumb:'images/electrical 5.jpg',title:'Electrical Lab',                cat:'academics', tall:false },
+    { src:'images/smart class 2.jpg',thumb:'images/smart class 2.jpg',title:'Smart Classroom',             cat:'academics', tall:false },
+    { src:'images/interative room.JPG',thumb:'images/interative room.JPG',title:'Interactive Room',        cat:'academics', tall:true  },
+    { src:'images/digital2.jpg',    thumb:'images/digital2.jpg',    title:'Digital Lab',                   cat:'academics', tall:false },
+    { src:'images/drawing room.JPG',thumb:'images/drawing room.JPG',title:'Drawing Room',                  cat:'academics', tall:false },
+    { src:'images/pharmacy.jpg',    thumb:'images/pharmacy.jpg',    title:'Pharmacy Lab',                  cat:'academics', tall:true  },
+    // WORKSHOPS
+    { src:'images/mechworkshop.JPG',thumb:'images/mechworkshop.JPG',title:'Mechanical Workshop',           cat:'workshops', tall:false },
+    { src:'images/workshop.JPG',    thumb:'images/workshop.JPG',    title:'Main Workshop',                 cat:'workshops', tall:false },
+    { src:'images/fittingworkshop.JPG',thumb:'images/fittingworkshop.JPG',title:'Fitting Workshop',        cat:'workshops', tall:true  },
+    { src:'images/welding.JPG',     thumb:'images/welding.JPG',     title:'Welding Workshop',              cat:'workshops', tall:false },
+    { src:'images/plastic moulding.JPG',thumb:'images/plastic moulding.JPG',title:'Plastic Moulding',      cat:'workshops', tall:false },
+    { src:'images/smity.jpeg',      thumb:'images/smity.jpeg',      title:'Smithy Workshop',               cat:'workshops', tall:true  },
+    { src:'images/sheetmetal.jpeg', thumb:'images/sheetmetal.jpeg', title:'Sheet Metal Workshop',          cat:'workshops', tall:false },
+    { src:'images/cad1.jpeg',       thumb:'images/cad1.jpeg',       title:'CAD Lab',                       cat:'workshops', tall:false },
+    { src:'images/robotics2.jpeg',  thumb:'images/robotics2.jpeg',  title:'Robotics Lab',                  cat:'workshops', tall:true  },
+    { src:'images/iot.jpeg',        thumb:'images/iot.jpeg',        title:'IoT Lab',                       cat:'workshops', tall:false },
+    // EVENTS
+    { src:'images/seminar pic 2.jpg',thumb:'images/seminar pic 2.jpg',title:'Seminar',                     cat:'events',    tall:true  },
+    { src:'images/seminar pic 5.jpg',thumb:'images/seminar pic 5.jpg',title:'Technical Seminar',           cat:'events',    tall:false },
+    { src:'images/seminar pic 6.jpg',thumb:'images/seminar pic 6.jpg',title:'Workshop Event',              cat:'events',    tall:false },
+    { src:'images/freshers2.jpg',   thumb:'images/freshers2.jpg',   title:'Freshers Party',                cat:'events',    tall:true  },
+    { src:'images/CULTURAL.jpg',    thumb:'images/CULTURAL.jpg',    title:'Cultural Program',              cat:'events',    tall:false },
+    { src:'images/ncc2.jpeg',       thumb:'images/ncc2.jpeg',       title:'NCC Parade',                    cat:'events',    tall:false },
+    // SPORTS
+    { src:'images/GAMES.jpg',       thumb:'images/GAMES.jpg',       title:'Sports Day',                    cat:'sports',    tall:true  },
+    { src:'images/volleyball court.JPG',thumb:'images/volleyball court.JPG',title:'Volleyball Court',      cat:'sports',    tall:false },
+    { src:'images/volleyball.jpeg', thumb:'images/volleyball.jpeg', title:'Volleyball Match',              cat:'sports',    tall:false },
+    { src:'images/ncc1.jpeg',       thumb:'images/ncc1.jpeg',       title:'NCC Activities',                cat:'sports',    tall:true  },
+  ];
+
+
+    const CATS = {
+    all:       { label:'All',          icon:'🏛️' },
+    campus:    { label:'Campus',       icon:'🏫' },
+    academics: { label:'Academics',    icon:'📚' },
+    workshops: { label:'Workshops',    icon:'🔧' },
+    events:    { label:'Events',       icon:'🎉' },
+    sports:    { label:'Sports',       icon:'🏆' },
+  };
+
+  function loadLocalGallery() {
+    const rows = ITEMS.map(item => ({
+      image: item.src,
+      title: item.title,
+      category: item.cat.charAt(0).toUpperCase() + item.cat.slice(1)
+    }));
+    document.getElementById('totalPhotos').textContent = rows.length+'+';
+    buildFilters(rows);
+    applyFilter();
+    grid.style.display='block';
+  }
+
+  fetch(`https://gpnainital.com/api/data/${TABLE}?key=${API_KEY}`)
+    .then(r=>{ if(!r.ok) throw new Error(); return r.json(); })
+    .then(json=>{
+      const rows = json.data||[];
+      loading.style.display='none';
+      if(!rows.length){ errorBox.style.display='block'; return; }
+      allItems = rows;
+      document.getElementById('totalPhotos').textContent = rows.length+'+';
+      buildFilters(rows);
+      applyFilter();
+      grid.style.display='block';
+    })
+    .catch(()=>{ loading.style.display='none'; loadLocalGallery(); });
+
+  function buildFilters(rows){
+    const cats = [...new Set(rows.map(r=>r.category||r.cat||r.type||'General'))];
+    document.getElementById('totalCats').textContent = cats.length;
+    filterBar.innerHTML = '';
+    const allBtn = makeFilterBtn('All','all',true);
+    filterBar.appendChild(allBtn);
+    cats.forEach(cat=>{ filterBar.appendChild(makeFilterBtn(cat,cat,false)); });
+  }
+
+  function makeFilterBtn(label,val,active){
+    const btn = document.createElement('button');
+    btn.className = 'filter-tag'+(active?' active':'');
+    btn.dataset.cat = val;
+    btn.textContent = label;
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#filterBar .filter-tag').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = val;
+      visible = BATCH;
+      applyFilter();
+    });
+    return btn;
+  }
+
+  function applyFilter(){
+    filtered = currentCat==='all' ? allItems : allItems.filter(r=>(r.category||r.cat||r.type||'General')===currentCat);
+    renderGrid();
+  }
+
+  function renderGrid(){
+    grid.innerHTML='';
+    const toShow = filtered.slice(0,visible);
+    galCount.textContent = toShow.length;
+    noResults.style.display = filtered.length===0?'block':'none';
+    toShow.forEach((row,i)=>{
+      const title  = row.title||row.caption||row.name||'UGIP Campus';
+      const cat    = row.category||row.cat||row.type||'General';
+      const imgUrl = row.image||row.photo||row.image_url||row.url||'';
+      const item   = document.createElement('div');
+      item.className='masonry-item';
+      item.dataset.idx = i;
+      if(imgUrl){
+        item.innerHTML=`
+          <img src="${imgUrl}" alt="${title}" loading="lazy">
+          <div class="m-overlay">
+            <div class="m-title">${title}</div>
+            <span class="m-cat-badge">${cat}</span>
+          </div>
+          <div class="m-actions">
+            <button class="m-action-btn" title="View">👁</button>
+          </div>`;
+      } else {
+        item.innerHTML=`
+          <div class="masonry-placeholder">
+            <i class="bi bi-image"></i>
+            <span>${title}</span>
+          </div>
+          <div class="m-overlay">
+            <div class="m-title">${title}</div>
+            <span class="m-cat-badge">${cat}</span>
+          </div>`;
+      }
+      item.addEventListener('click',()=>openLightbox(i));
+      grid.appendChild(item);
+    });
+    loadMoreBtn.style.display = visible<filtered.length?'inline-flex':'none';
+  }
+
+  loadMoreBtn.addEventListener('click',()=>{ visible+=BATCH; renderGrid(); });
+
+  function openLightbox(idx){
+    lightboxIdx=idx;
+    const row=filtered[idx];
+    const imgUrl=row.image||row.photo||row.image_url||row.url||'';
+    lbImg.src=imgUrl;
+    lbTitle.textContent=row.title||row.caption||'UGIP Campus';
+    lbCat.textContent=row.category||row.cat||'General';
+    lbDownload.href=imgUrl;
+    lightbox.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+
+  function closeLightbox(){ lightbox.classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('lbClose').addEventListener('click',closeLightbox);
+  lightbox.addEventListener('click',e=>{ if(e.target===lightbox) closeLightbox(); });
+  document.getElementById('lbPrev').addEventListener('click',()=>{ lightboxIdx=(lightboxIdx-1+filtered.length)%filtered.length; openLightbox(lightboxIdx); });
+  document.getElementById('lbNext').addEventListener('click',()=>{ lightboxIdx=(lightboxIdx+1)%filtered.length; openLightbox(lightboxIdx); });
+  if(API_KEY === 'YOUR_API_KEY'){ loadLocalGallery(); }
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') document.getElementById('lbPrev').click();
+    if(e.key==='ArrowRight') document.getElementById('lbNext').click();
+  });
+})();
+</script>
+</body>
+</html>

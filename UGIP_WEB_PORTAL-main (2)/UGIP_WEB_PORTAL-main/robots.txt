@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /data/
+Disallow: /media/avatars/
+Allow: /media/
+
+Sitemap: /sitemap.xml

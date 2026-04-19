@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# PAGES DIRECTORY — Internal access only
+#
+# Visitors NEVER directly browse /pages/ — Apache serves the compiled HTML
+# via a transparent internal rewrite from the root .htaccess.
+# Direct browsing, listing, and PHP execution are all blocked here as a
+# second-layer defence.
+# ═══════════════════════════════════════════════════════════════════════════
+
+# No directory listings
+Options -Indexes -MultiViews
+
+# Block direct PHP execution inside this folder (files, not traversal)
+<FilesMatch "\.(php[0-9]?|phtml|phar|cgi|pl|py|rb|sh|bash|exe|asp)$">
+    Require all denied
+</FilesMatch>
+
+# Block dotfiles (like .home-slug from being readable by visitors)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Allow .html, .css, .js, .webp, .png, .jpg, .svg, .ico, .woff2, .woff, .ttf
+# These are the only file types that static pages need
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Only allow known safe file extensions. Everything else = 403.
+    RewriteRule \.(html|css|js|webp|png|jpg|jpeg|svg|ico|woff2?|ttf|eot|pdf|mp4|mov|json)$ - [L]
+
+    # Allow directory traversal for the rewrite engine itself (internal redirects)
+    # but block explicit direct access to /pages/ as a URL
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /pages/? [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>

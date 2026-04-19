@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice Board – UGIP Nainital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#3b5a8a;--primary-2:#324e7a;--primary-d:#243659;
+      --primary-l:#e8eef6;--primary-xl:#f3f6fb;
+      --gold:#c0714f;--gold-d:#a85e3f;--gold-l:#fdf0eb;
+      --success:#2e7d52;--warning:#b45309;--error:#c0392b;--info:#2563a8;
+      --text:#1a2333;--text-s:#3d4e66;--text-m:#7a8ca3;--text-inv:#ffffff;
+      --sur:#ffffff;--sur-2:#f7f9fc;--sur-3:#edf1f7;
+      --bdr:#d0daeb;--bdr-s:#e8eef6;
+      --r-xs:3px;--r-sm:7px;--r-md:11px;--r-lg:16px;--r-xl:24px;
+      --sh-xs:0 1px 3px rgba(0,0,0,.06);--sh-sm:0 2px 8px rgba(0,0,0,.08);
+      --sh-md:0 6px 24px rgba(0,0,0,.10);--sh-lg:0 16px 48px rgba(0,0,0,.13);
+      --t:.2s;--ease:cubic-bezier(.4,0,.2,1);
+      --max-w:1200px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:var(--sur-2);color:var(--text);min-height:100vh;}
+
+    /* PAGE HERO */
+    .page-hero{background:linear-gradient(135deg,var(--primary-d) 0%,var(--primary) 60%,#4e78b8 100%);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+    .page-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+    .page-hero .wrap{max-width:var(--max-w);margin:0 auto;position:relative;}
+    .hero-breadcrumb{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);font-size:.8rem;text-decoration:none;margin-bottom:16px;transition:color var(--t);}
+    .hero-breadcrumb:hover{color:#fff;}
+    .page-hero h1{font-family:'Lora',serif;font-size:2.2rem;font-weight:700;color:#fff;margin-bottom:10px;}
+    .page-hero p{color:rgba(255,255,255,.82);font-size:.95rem;max-width:560px;margin:0 auto;}
+
+    /* STATS */
+    .stats-section{background:var(--primary-d);padding:0 24px;}
+    .stats-row{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+    .stat-box{padding:20px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.1);}
+    .stat-box:last-child{border-right:none;}
+    .stat-num{font-family:'Lora',serif;font-size:1.9rem;font-weight:700;color:#fff;}
+    .stat-lbl{font-size:.72rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+
+    /* MAIN SECTION */
+    .sec{padding:36px 24px 60px;}
+    .wrap{max-width:var(--max-w);margin:0 auto;}
+
+    /* FILTERS */
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .filter-tag{padding:7px 18px;border-radius:20px;border:1.5px solid var(--bdr);background:var(--sur);color:var(--text-s);font-size:.82rem;font-weight:600;cursor:pointer;transition:all var(--t);}
+    .filter-tag:hover{border-color:var(--primary);color:var(--primary);}
+    .filter-tag.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .search-bar{display:flex;gap:12px;align-items:center;margin-bottom:24px;background:var(--sur);padding:12px 18px;border-radius:var(--r-md);border:1.5px solid var(--bdr);box-shadow:var(--sh-xs);}
+    .search-bar i{color:var(--text-m);}
+    .search-bar input{flex:1;border:none;outline:none;font-family:inherit;font-size:.9rem;color:var(--text);background:transparent;}
+
+    /* NOTICE GRID */
+    .notice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .notice-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r-md);padding:20px 22px 18px;position:relative;box-shadow:var(--sh-xs);transition:transform var(--t),box-shadow var(--t);border-left:4px solid var(--primary);cursor:pointer;}
+    .notice-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);}
+    .notice-card.urgent{border-left-color:#ef4444;}
+    .notice-card.exam{border-left-color:var(--gold);}
+    .notice-card.event{border-left-color:#10b981;}
+    .notice-new{position:absolute;top:14px;right:14px;background:#ef4444;color:#fff;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:10px;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.7;}}
+    .notice-cat{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+    .notice-cat.cat-general{color:var(--primary);}
+    .notice-cat.cat-exam{color:var(--gold);}
+    .notice-cat.cat-event{color:#10b981;}
+    .notice-cat.cat-urgent{color:#ef4444;}
+    .notice-title{font-size:.93rem;font-weight:700;color:var(--primary-d);margin-bottom:8px;line-height:1.45;}
+    .notice-body{font-size:.83rem;color:var(--text-s);line-height:1.65;margin-bottom:12px;}
+    .notice-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:6px;}
+    .notice-date{font-size:.74rem;color:var(--text-m);display:flex;align-items:center;gap:4px;}
+    .notice-publisher{font-size:.74rem;color:var(--text-s);font-weight:600;display:flex;align-items:center;gap:4px;}
+    .notice-attach-hint{margin-top:10px;font-size:.74rem;color:var(--primary);font-weight:600;display:flex;align-items:center;gap:5px;}
+    .no-results{text-align:center;padding:60px 20px;color:var(--text-m);}
+    .no-results i{font-size:3rem;display:block;margin-bottom:12px;}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+    .modal-overlay.open{display:flex;}
+    .modal-box{background:var(--sur);border-radius:var(--r-xl);width:100%;max-width:580px;max-height:90vh;overflow:hidden;box-shadow:var(--sh-lg);display:flex;flex-direction:column;animation:slideUp .25s var(--ease);}
+    @keyframes slideUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    .modal-header{padding:24px 24px 0;display:flex;align-items:flex-start;gap:14px;}
+    .modal-icon-wrap{width:52px;height:52px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.4rem;}
+    .modal-icon-wrap.col-urgent{background:#fef2f2;color:#ef4444;}
+    .modal-icon-wrap.col-exam{background:var(--gold-l);color:var(--gold);}
+    .modal-icon-wrap.col-event{background:#ecfdf5;color:#10b981;}
+    .modal-icon-wrap.col-general{background:var(--primary-l);color:var(--primary);}
+    .modal-head-text{flex:1;}
+    .modal-cat-badge{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:10px;}
+    .modal-cat-badge.col-urgent{background:#fef2f2;color:#ef4444;}
+    .modal-cat-badge.col-exam{background:var(--gold-l);color:var(--gold);}
+    .modal-cat-badge.col-event{background:#ecfdf5;color:#10b981;}
+    .modal-cat-badge.col-general{background:var(--primary-l);color:var(--primary);}
+    .modal-title{font-family:'Lora',serif;font-size:1.1rem;font-weight:700;color:var(--primary-d);line-height:1.4;}
+    .modal-close-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--bdr);background:var(--sur);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-m);transition:all var(--t);flex-shrink:0;}
+    .modal-close-btn:hover{background:var(--sur-3);color:var(--text);}
+    .modal-body{padding:20px 24px;overflow-y:auto;flex:1;}
+    .modal-desc{font-size:.88rem;color:var(--text-s);line-height:1.7;margin-bottom:20px;}
+    .modal-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+    .modal-meta-item{background:var(--sur-2);border-radius:var(--r-sm);padding:12px 14px;}
+    .modal-meta-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text-m);font-weight:600;margin-bottom:3px;}
+    .modal-meta-val{font-size:.85rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;}
+
+    /* AI SUMMARY */
+    .ai-summary-box{background:linear-gradient(135deg,var(--primary-xl),#eef4ff);border:1.5px solid var(--primary-l);border-radius:var(--r-md);padding:14px 16px;margin-bottom:20px;}
+    .ai-summary-header{display:flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);margin-bottom:8px;}
+    .ai-summary-text{font-size:.84rem;color:var(--text-s);line-height:1.65;}
+    .ai-summary-loading{display:flex;align-items:center;gap:8px;color:var(--text-m);font-size:.84rem;}
+    .spin{width:16px;height:16px;border:2px solid var(--bdr);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    /* MODAL FOOTER */
+    .modal-footer{padding:16px 24px;border-top:1px solid var(--bdr-s);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .btn-download{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:var(--r-sm);background:var(--primary);color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all var(--t);}
+    .btn-download:hover{background:var(--primary-2);transform:translateY(-1px);}
+    .btn-download.no-file{background:var(--sur-3);color:var(--text-m);cursor:not-allowed;pointer-events:none;}
+    .btn-close-modal{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:var(--r-sm);background:var(--sur);color:var(--text-s);font-size:.85rem;font-weight:600;border:1.5px solid var(--bdr);cursor:pointer;transition:all var(--t);}
+    .btn-close-modal:hover{border-color:var(--primary);color:var(--primary);}
+    .file-format-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:var(--r-xs);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-left:auto;}
+    .fmt-pdf{background:#fef2f2;color:#dc2626;}
+    .fmt-doc,.fmt-docx{background:#eff6ff;color:#2563eb;}
+    .fmt-xls,.fmt-xlsx{background:#f0fdf4;color:#16a34a;}
+    .fmt-img{background:#fdf4ff;color:#9333ea;}
+    .fmt-none{background:var(--sur-3);color:var(--text-m);}
+
+    /* LOADING / ERROR */
+    .api-loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px 20px;color:var(--text-m);}
+    .api-error{text-align:center;padding:60px 20px;}
+    .api-error i{font-size:2.5rem;color:var(--error);display:block;margin-bottom:12px;}
+
+    @media(max-width:900px){.notice-grid{grid-template-columns:repeat(2,1fr);}}.
+    @media(max-width:560px){.notice-grid{grid-template-columns:1fr;}.modal-meta{grid-template-columns:1fr;}.stats-row{grid-template-columns:repeat(2,1fr);}}
+  </style>
+</head>
+<body>
+<div id="ugip-header"></div>
+
+<main>
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="wrap">
+      <a href="index.html" class="hero-breadcrumb"><i class="bi bi-house-fill"></i> Home &nbsp;/&nbsp; Notice Board</a>
+      <h1>Notice Board</h1>
+      <p>Stay updated with all important announcements, exam schedules, and events from UGIP Nainital.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num" id="totalNotices">—</div><div class="stat-lbl">Total Notices</div></div>
+      <div class="stat-box"><div class="stat-num" id="newNotices" style="color:#f87171;">—</div><div class="stat-lbl">New</div></div>
+      <div class="stat-box"><div class="stat-num" id="examNotices" style="color:#f4a261;">—</div><div class="stat-lbl">Exam Related</div></div>
+      <div class="stat-box"><div class="stat-num" id="eventNotices" style="color:#34d399;">—</div><div class="stat-lbl">Events</div></div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="filter-bar">
+        <button class="filter-tag active" data-cat="all">All Notices</button>
+        <button class="filter-tag" data-cat="general">General</button>
+        <button class="filter-tag" data-cat="exam">Exam</button>
+        <button class="filter-tag" data-cat="event">Event</button>
+        <button class="filter-tag" data-cat="urgent">Urgent</button>
+      </div>
+      <div class="search-bar">
+        <i class="bi bi-search"></i>
+        <input type="text" id="noticeSearch" placeholder="Search notices by title or content…">
+      </div>
+      <div id="loadingNotice" class="api-loading" style="display:none;"><div class="spin" style="width:24px;height:24px;border-width:3px;"></div> Loading notices…</div>
+      <div class="notice-grid" id="noticeGrid">
+
+        <div class="notice-card urgent" data-cat="urgent" data-title="Admission Open – UBTER JEEP 2026 Applications Started"
+          data-body="Applications for UBTER JEEP 2026 are now open. Eligible candidates must apply through the official UBTER portal before the last date. Refer to the official notification for eligibility and fee structure."
+          data-publisher="Principal's Office" data-date="05 Apr 2026" data-isnew="1"
+          data-file="notices/ubter-jeep-2026.pdf">
+          <div class="notice-new">NEW</div>
+          <div class="notice-cat cat-urgent"><i class="bi bi-exclamation-triangle-fill"></i> Urgent</div>
+          <div class="notice-title">Admission Open – UBTER JEEP 2026 Applications Started</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Principal's Office</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 05 Apr 2026</span>
+          </div>
+          <div class="notice-attach-hint"><i class="bi bi-file-earmark-pdf"></i> PDF Attached · Click to view</div>
+        </div>
+
+        <div class="notice-card exam" data-cat="exam" data-title="UGIP Semester Exam Schedule Released – April 2026"
+          data-body="The semester examination schedule for April 2026 has been officially released. Students are advised to download the date sheet from the attachment. Theory exams will commence from 22 April 2026."
+          data-publisher="Exam Controller" data-date="01 Apr 2026" data-isnew="1"
+          data-file="notices/exam-schedule-apr2026.pdf">
+          <div class="notice-new">NEW</div>
+          <div class="notice-cat cat-exam"><i class="bi bi-journal-text"></i> Examination</div>
+          <div class="notice-title">UGIP Semester Exam Schedule Released – April 2026</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Exam Controller</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 01 Apr 2026</span>
+          </div>
+          <div class="notice-attach-hint"><i class="bi bi-file-earmark-pdf"></i> PDF Attached · Click to view</div>
+        </div>
+
+        <div class="notice-card event" data-cat="event" data-title="Annual Sports Day 2026 – Registration Open for All Students"
+          data-body="Registrations for the Annual Sports Day 2026 are now open. Events include athletics, football, volleyball, and cricket. Students must register at the Sports Office before 10 May 2026."
+          data-publisher="Sports Committee" data-date="28 Mar 2026" data-isnew="1"
+          data-file="notices/sports-day-2026.pdf">
+          <div class="notice-new">NEW</div>
+          <div class="notice-cat cat-event"><i class="bi bi-trophy-fill"></i> Event</div>
+          <div class="notice-title">Annual Sports Day 2026 – Registration Open for All Students</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Sports Committee</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 28 Mar 2026</span>
+          </div>
+          <div class="notice-attach-hint"><i class="bi bi-file-earmark-pdf"></i> PDF Attached · Click to view</div>
+        </div>
+
+        <div class="notice-card" data-cat="general" data-title="Workshop on Industry 4.0 – Civil Engineering Department"
+          data-body="The Civil Engineering Department is organizing a workshop on Industry 4.0 on 20 Apr 2026 at the Civil Block. Expert speakers from L&T and AECOM will cover BIM software and modern construction techniques. All students are encouraged to attend."
+          data-publisher="Civil HOD" data-date="20 Mar 2026" data-isnew="0" data-file="">
+          <div class="notice-cat cat-general"><i class="bi bi-info-circle-fill"></i> General</div>
+          <div class="notice-title">Workshop on Industry 4.0 – Civil Engineering Department</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Civil HOD</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 20 Mar 2026</span>
+          </div>
+        </div>
+
+        <div class="notice-card exam" data-cat="exam" data-title="Back Paper Form Submission – Last Date 25 March 2026"
+          data-body="Students appearing for back paper examinations must submit their forms along with the fee receipt at the exam section. Last date for submission is 25 March 2026. Late submissions will not be accepted."
+          data-publisher="Exam Controller" data-date="10 Mar 2026" data-isnew="0"
+          data-file="notices/backpaper-form.docx">
+          <div class="notice-cat cat-exam"><i class="bi bi-journal-text"></i> Examination</div>
+          <div class="notice-title">Back Paper Form Submission – Last Date 25 March 2026</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Exam Controller</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 10 Mar 2026</span>
+          </div>
+          <div class="notice-attach-hint"><i class="bi bi-file-earmark-word"></i> DOCX Attached · Click to view</div>
+        </div>
+
+        <div class="notice-card event" data-cat="event" data-title="Annual Technical Fest 2026 – Participation Invited from All Departments"
+          data-body="UGIP Nainital is hosting its Annual Technical Fest 2026. All departments are invited to participate in project exhibitions, coding contests, and robotics competitions. Cash prizes and certificates for top performers."
+          data-publisher="Student Council" data-date="01 Mar 2026" data-isnew="0" data-file="">
+          <div class="notice-cat cat-event"><i class="bi bi-stars"></i> Event</div>
+          <div class="notice-title">Annual Technical Fest 2026 – Participation Invited from All Departments</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Student Council</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 01 Mar 2026</span>
+          </div>
+        </div>
+
+        <div class="notice-card" data-cat="general" data-title="Hostel Room Allotment for New Students – Report by 10 Feb 2026"
+          data-body="New students who have been allotted hostel rooms are required to report to the Hostel Warden by 10 February 2026 along with their admission documents and fee receipt. Allotment list is posted on the hostel notice board."
+          data-publisher="Hostel Warden" data-date="01 Feb 2026" data-isnew="0" data-file="">
+          <div class="notice-cat cat-general"><i class="bi bi-building"></i> Hostel</div>
+          <div class="notice-title">Hostel Room Allotment for New Students – Report by 10 Feb 2026</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Hostel Warden</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 01 Feb 2026</span>
+          </div>
+        </div>
+
+        <div class="notice-card exam" data-cat="exam" data-title="Practical Exam Date Sheet – All Branches – Session 2025-26"
+          data-body="The practical examination date sheet for all branches for the session 2025-26 has been uploaded. Students must bring their original admit cards and lab record books on the day of examination. Contact HOD for any queries."
+          data-publisher="Exam Controller" data-date="15 Jan 2026" data-isnew="0"
+          data-file="notices/practical-datesheet.xlsx">
+          <div class="notice-cat cat-exam"><i class="bi bi-journal-text"></i> Examination</div>
+          <div class="notice-title">Practical Exam Date Sheet – All Branches – Session 2025-26</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Exam Controller</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 15 Jan 2026</span>
+          </div>
+          <div class="notice-attach-hint"><i class="bi bi-file-earmark-excel"></i> XLSX Attached · Click to view</div>
+        </div>
+
+        <div class="notice-card event" data-cat="event" data-title="Campus Placement Drive – Final Year Students Must Register by 20 Jan"
+          data-body="The annual campus placement drive will be conducted in January 2026. Companies including BHEL, Wipro, and L&T will be visiting. Final year students must register at the Placement Cell before 20 January 2026. Bring updated resume and academic documents."
+          data-publisher="Placement Cell" data-date="10 Jan 2026" data-isnew="0"
+          data-file="notices/placement-drive-2026.pdf">
+          <div class="notice-cat cat-event"><i class="bi bi-briefcase-fill"></i> Placement</div>
+          <div class="notice-title">Campus Placement Drive – Final Year Students Must Register by 20 Jan</div>
+          <div class="notice-footer">
+            <span class="notice-publisher"><i class="bi bi-person-circle"></i> Placement Cell</span>
+            <span class="notice-date"><i class="bi bi-calendar3"></i> 10 Jan 2026</span>
+          </div>
+          <div class="notice-attach-hint"><i class="bi bi-file-earmark-pdf"></i> PDF Attached · Click to view</div>
+        </div>
+
+      </div>
+      <div id="noResults" class="no-results" style="display:none;"><i class="bi bi-search"></i><strong>No notices found</strong><p>Try adjusting your search or filter.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- NOTICE DETAIL MODAL -->
+<div class="modal-overlay" id="noticeModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-icon-wrap" id="mIconWrap"><i id="mCatIcon" class="bi bi-info-circle-fill"></i></div>
+      <div class="modal-head-text">
+        <div class="modal-cat-badge" id="mCatBadge"></div>
+        <div class="modal-title" id="mTitle"></div>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body">
+      <!-- AI Summary -->
+      <div class="ai-summary-box" id="aiBox">
+        <div class="ai-summary-header"><i class="bi bi-stars"></i> AI Summary</div>
+        <div class="ai-summary-loading" id="aiLoading"><div class="spin"></div> Generating summary…</div>
+        <div class="ai-summary-text" id="aiText" style="display:none;"></div>
+      </div>
+      <!-- Full description -->
+      <div class="modal-desc" id="mDesc"></div>
+      <!-- Meta -->
+      <div class="modal-meta">
+        <div class="modal-meta-item">
+          <div class="modal-meta-label">Published by</div>
+          <div class="modal-meta-val"><i class="bi bi-person-fill"></i><span id="mPublisher"></span></div>
+        </div>
+        <div class="modal-meta-item">
+          <div class="modal-meta-label">Date</div>
+          <div class="modal-meta-val"><i class="bi bi-calendar3"></i><span id="mDate"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn-download" id="mDownloadBtn" href="#" download target="_blank" rel="noopener">
+        <i id="mDownloadIcon" class="bi bi-download"></i> Download File
+      </a>
+      <button class="btn-close-modal" onclick="closeModal()"><i class="bi bi-x-circle"></i> Close</button>
+      <span class="file-format-badge" id="mFormatBadge"></span>
+    </div>
+  </div>
+</div>
+
+<div id="ugip-footer"></div>
+<script src="js/includes.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  const catConfig = {
+    urgent:  {icon:'bi-exclamation-triangle-fill', col:'col-urgent', label:'Urgent'},
+    exam:    {icon:'bi-journal-text',              col:'col-exam',   label:'Examination'},
+    event:   {icon:'bi-trophy-fill',               col:'col-event',  label:'Event'},
+    general: {icon:'bi-info-circle-fill',          col:'col-general',label:'General'},
+  };
+
+  function getFileExt(url){
+    if(!url) return null;
+    const m = url.match(/\.([a-z0-9]+)(\?|$)/i);
+    return m ? m[1].toLowerCase() : null;
+  }
+  function getFileMeta(ext){
+    const map = {
+      pdf:  {icon:'bi-file-earmark-pdf',   badge:'fmt-pdf',  label:'PDF'},
+      doc:  {icon:'bi-file-earmark-word',  badge:'fmt-doc',  label:'DOC'},
+      docx: {icon:'bi-file-earmark-word',  badge:'fmt-docx', label:'DOCX'},
+      xls:  {icon:'bi-file-earmark-excel', badge:'fmt-xls',  label:'XLS'},
+      xlsx: {icon:'bi-file-earmark-excel', badge:'fmt-xlsx', label:'XLSX'},
+      png:  {icon:'bi-file-earmark-image', badge:'fmt-img',  label:'IMAGE'},
+      jpg:  {icon:'bi-file-earmark-image', badge:'fmt-img',  label:'IMAGE'},
+      jpeg: {icon:'bi-file-earmark-image', badge:'fmt-img',  label:'IMAGE'},
+    };
+    return map[ext] || null;
+  }
+
+  // Stats
+  const cards = document.querySelectorAll('.notice-card');
+  document.getElementById('totalNotices').textContent = cards.length;
+  document.getElementById('newNotices').textContent = [...cards].filter(c=>c.dataset.isnew==='1').length;
+  document.getElementById('examNotices').textContent = [...cards].filter(c=>c.dataset.cat==='exam').length;
+  document.getElementById('eventNotices').textContent = [...cards].filter(c=>c.dataset.cat==='event').length;
+
+  // Filter
+  let currentCat = 'all';
+  const searchInput = document.getElementById('noticeSearch');
+  document.querySelectorAll('.filter-tag').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-tag').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      updateVisible();
+    });
+  });
+  searchInput.addEventListener('input', updateVisible);
+
+  function updateVisible(){
+    const q = searchInput.value.toLowerCase();
+    let count = 0;
+    cards.forEach(c=>{
+      const matchCat = currentCat==='all'||c.dataset.cat===currentCat;
+      const matchQ   = !q||(c.dataset.title||'').toLowerCase().includes(q)||(c.dataset.body||'').toLowerCase().includes(q);
+      const show = matchCat && matchQ;
+      c.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    document.getElementById('noResults').style.display = count===0 ? 'block' : 'none';
+  }
+
+  // Card click -> open modal
+  cards.forEach(card=>{
+    card.addEventListener('click', ()=> openModal(card));
+  });
+
+  function openModal(card){
+    const cat   = card.dataset.cat || 'general';
+    const cfg   = catConfig[cat] || catConfig.general;
+    const title = card.dataset.title || 'Notice';
+    const desc  = card.dataset.body  || 'No description available.';
+    const pub   = card.dataset.publisher || 'Administration';
+    const date  = card.dataset.date || '—';
+    const file  = card.dataset.file || '';
+
+    document.getElementById('mIconWrap').className = `modal-icon-wrap ${cfg.col}`;
+    document.getElementById('mCatIcon').className  = `bi ${cfg.icon}`;
+    const badge = document.getElementById('mCatBadge');
+    badge.className = `modal-cat-badge ${cfg.col}`;
+    badge.innerHTML = `<i class="bi ${cfg.icon}"></i> ${cfg.label}`;
+    document.getElementById('mTitle').textContent     = title;
+    document.getElementById('mDesc').textContent      = desc;
+    document.getElementById('mPublisher').textContent = pub;
+    document.getElementById('mDate').textContent      = date;
+
+    // File & download
+    const ext      = getFileExt(file);
+    const fileMeta = ext ? getFileMeta(ext) : null;
+    const dlBtn    = document.getElementById('mDownloadBtn');
+    const dlIcon   = document.getElementById('mDownloadIcon');
+    const fmtBadge = document.getElementById('mFormatBadge');
+
+    if(file && fileMeta){
+      dlBtn.href = file;
+      dlBtn.className = 'btn-download';
+      dlIcon.className = `bi ${fileMeta.icon}`;
+      dlBtn.innerHTML = `<i class="bi ${fileMeta.icon}"></i> Download ${fileMeta.label}`;
+      fmtBadge.className = `file-format-badge ${fileMeta.badge}`;
+      fmtBadge.innerHTML = `<i class="bi ${fileMeta.icon}"></i> ${fileMeta.label}`;
+    } else {
+      dlBtn.href = '#';
+      dlBtn.className = 'btn-download no-file';
+      dlBtn.innerHTML = `<i class="bi bi-slash-circle"></i> No File Attached`;
+      fmtBadge.className = 'file-format-badge fmt-none';
+      fmtBadge.textContent = 'No File';
+    }
+
+    // AI Summary
+    document.getElementById('aiLoading').style.display = 'flex';
+    document.getElementById('aiText').style.display    = 'none';
+    document.getElementById('noticeModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    fetchAISummary(title, desc);
+  }
+
+  function closeModal(){
+    document.getElementById('noticeModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('noticeModal').addEventListener('click', e=>{
+    if(e.target===e.currentTarget) closeModal();
+  });
+
+  async function fetchAISummary(title, desc){
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages:[{
+            role:'user',
+            content:`You are an assistant for UGIP Nainital (Government Polytechnic). Summarize this notice in 2 short, friendly sentences for a student. Be clear and helpful. Notice Title: "${title}". Details: "${desc}". Reply with only the 2-sentence summary, nothing else.`
+          }]
+        })
+      });
+      const data = await response.json();
+      const text = (data.content||[]).map(b=>b.text||'').join('');
+      document.getElementById('aiLoading').style.display = 'none';
+      document.getElementById('aiText').style.display    = 'block';
+      document.getElementById('aiText').textContent      = text || 'Summary not available.';
+    } catch(e){
+      document.getElementById('aiLoading').style.display = 'none';
+      document.getElementById('aiText').style.display    = 'block';
+      document.getElementById('aiText').textContent      = 'Summary unavailable at the moment.';
+    }
+  }
+
+  // API fetch from DB (optional - runs alongside static cards)
+  const API_KEY = 'YOUR_API_KEY';
+  const TABLE   = 'notices';
+  if(API_KEY !== 'YOUR_API_KEY'){
+    document.getElementById('loadingNotice').style.display='flex';
+    fetch(`https://gpnainital.com/api/data/${TABLE}?key=${API_KEY}`)
+      .then(r=>{ if(!r.ok) throw new Error(); return r.json(); })
+      .then(json=>{
+        document.getElementById('loadingNotice').style.display='none';
+        const rows = json.data||[];
+        if(rows.length) renderAPINotices(rows);
+      })
+      .catch(()=>{ document.getElementById('loadingNotice').style.display='none'; });
+  }
+
+  function renderAPINotices(rows){
+    const grid = document.getElementById('noticeGrid');
+    grid.innerHTML = '';
+    rows.forEach(row=>{
+      const title = row.title||'Notice';
+      const body  = row.description||'';
+      const cat   = (row.category||'general').toLowerCase();
+      const date  = row.notice_date||'';
+      const file  = row.image||'';
+      const ext   = getFileExt(file);
+      const fm    = ext ? getFileMeta(ext) : null;
+      const card  = document.createElement('div');
+      card.className = `notice-card ${cat}`;
+      card.dataset.cat       = cat;
+      card.dataset.title     = title;
+      card.dataset.body      = body;
+      card.dataset.publisher = row.publisher||'Administration';
+      card.dataset.date      = date;
+      card.dataset.file      = file;
+      card.dataset.isnew     = row.is_new||'0';
+      card.innerHTML = `
+        ${row.is_new?'<div class="notice-new">NEW</div>':''}
+        <div class="notice-cat cat-${cat}"><i class="bi ${(catConfig[cat]||catConfig.general).icon}"></i> ${(catConfig[cat]||catConfig.general).label}</div>
+        <div class="notice-title">${title}</div>
+        <div class="notice-footer">
+          <span class="notice-publisher"><i class="bi bi-person-circle"></i> ${row.publisher||'Administration'}</span>
+          <span class="notice-date"><i class="bi bi-calendar3"></i> ${date||'—'}</span>
+        </div>
+        ${fm?`<div class="notice-attach-hint"><i class="bi ${fm.icon}"></i> ${fm.label} Attached · Click to view</div>`:''}`;
+      card.addEventListener('click', ()=> openModal(card));
+      grid.appendChild(card);
+    });
+    const newCount   = rows.filter(r=>r.is_new).length;
+    const examCount  = rows.filter(r=>(r.category||'').toLowerCase().includes('exam')).length;
+    const eventCount = rows.filter(r=>(r.category||'').toLowerCase().includes('event')).length;
+    document.getElementById('totalNotices').textContent = rows.length;
+    document.getElementById('newNotices').textContent   = newCount;
+    document.getElementById('examNotices').textContent  = examCount;
+    document.getElementById('eventNotices').textContent = eventCount;
+  }
+})();
+</script>
+</body>
+</html>
